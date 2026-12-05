@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carro Encalhado</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e8e4d8;
+    --paper: #fbf9f3;
+    --ink: #1c1c1c;
+    --muted: #7a766c;
+    --dash: #c9c4b4;
+    --stamp: #b5442e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+  body { font-family:'Courier Prime', monospace; color:var(--ink); }
+  #stage { position:relative; width:1080px; height:1920px; }
+
+  /* papel persistente */
+  .receipt {
+    position:absolute; left:70px; top:400px; width:940px; height:1330px;
+    background:var(--paper);
+    box-shadow:0 30px 60px rgba(0,0,0,.18);
+    -webkit-mask-image:
+      radial-gradient(circle 16px at 28px 0px, transparent 15px, black 17px),
+      radial-gradient(circle 16px at 912px 0px, transparent 15px, black 17px);
+  }
+  .rhead { position:absolute; left:126px; width:828px; top:455px; text-align:center; }
+  .rhead .brand { font-family:'Archivo',sans-serif; font-weight:800; font-size:38px; letter-spacing:1px; }
+  .rhead .sub { margin-top:8px; font-size:23px; color:var(--muted); letter-spacing:3px; text-transform:uppercase; }
+  .dashed { position:absolute; left:126px; width:828px; border-top:3px dashed var(--dash); }
+  .barcode {
+    position:absolute; left:126px; width:828px; top:1600px; height:62px;
+    background-image:repeating-linear-gradient(90deg,
+      var(--ink) 0, var(--ink) 3px, transparent 3px, transparent 8px,
+      var(--ink) 8px, var(--ink) 9px, transparent 9px, transparent 14px);
+  }
+  .foot { position:absolute; left:126px; width:828px; top:1680px; text-align:center; font-size:22px; color:var(--muted); letter-spacing:2px; }
+
+  /* cenas */
+  .scene { position:absolute; inset:0; opacity:0; }
+  .cap {
+    position:absolute; left:60px; right:60px; top:130px; height:240px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:'Archivo',sans-serif; font-weight:800; font-size:68px; line-height:1.08; letter-spacing:-.5px;
+  }
+  .cap em { font-style:normal; text-decoration:underline; text-decoration-thickness:7px; text-underline-offset:10px; }
+  .body { position:absolute; left:126px; width:828px; top:620px; height:930px; }
+
+  .row { display:grid; grid-template-columns:1fr 268px 268px; align-items:baseline; font-size:36px; margin-bottom:46px; }
+  .row .k { color:var(--muted); font-size:30px; }
+  .row .v { text-align:right; font-weight:700; }
+  .row.colh { font-family:'Archivo',sans-serif; font-weight:800; font-size:31px; margin-bottom:44px; letter-spacing:.5px; }
+  .row.colh span { text-align:right; }
+  .row.big { font-size:40px; }
+  .row.big .v { font-size:40px; }
+  .row.big .k { font-size:34px; color:var(--ink); font-family:'Archivo',sans-serif; font-weight:800; }
+  .sep { border-top:3px dashed var(--dash); margin:8px 0 34px; }
+  .note { font-size:33px; color:var(--muted); text-align:center; line-height:1.35; }
+  .note b { color:var(--ink); }
+  .tag {
+    display:inline-block; border:3px solid var(--ink); padding:6px 16px;
+    font-family:'Archivo',sans-serif; font-weight:800; font-size:26px; letter-spacing:1px;
+  }
+  .stamp {
+    position:absolute; border:5px solid var(--stamp); color:var(--stamp);
+    font-family:'Archivo',sans-serif; font-weight:800; letter-spacing:2px; text-align:center;
+    padding:10px 26px; background:rgba(251,249,243,.85);
+  }
+  .inline { display:inline-block; }
+
+  /* cena 1 */
+  .cars { display:flex; justify-content:space-between; margin-top:40px; }
+  .car { width:370px; text-align:center; }
+  .car svg { width:300px; height:130px; }
+  .car .name { font-family:'Archivo',sans-serif; font-weight:800; font-size:40px; margin-top:16px; }
+  .car .yr { font-size:24px; color:var(--muted); letter-spacing:3px; margin-top:6px; }
+  .car .price { font-size:52px; font-weight:700; margin-top:26px; }
+
+  /* cena 6 */
+  .strike { position:relative; display:inline-block; color:var(--muted); font-weight:400; font-size:30px; }
+  .strike i { position:absolute; left:0; top:52%; height:3px; background:var(--ink); width:0; }
+  .chart { position:relative; height:330px; margin-top:16px; display:flex; align-items:flex-end; justify-content:space-between; padding:0 6px; border-bottom:3px solid var(--ink); }
+  .bar { width:130px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .bar .fill { width:100%; background:var(--ink); transform-origin:bottom; }
+  .bar .val { font-size:23px; font-weight:700; margin-bottom:8px; white-space:nowrap; }
+  .years { display:flex; justify-content:space-between; padding:10px 6px 0; font-size:24px; color:var(--muted); }
+  .years span { width:130px; text-align:center; }
+
+  /* trocas */
+  .tl { position:relative; height:4px; margin:6px 40px 0; }
+  .tl i { position:absolute; inset:0; background:var(--ink); transform-origin:left; }
+  .swaps { display:flex; justify-content:space-between; margin-top:-14px; }
+  .swap { width:256px; text-align:center; }
+  .swap .dot { width:24px; height:24px; border-radius:50%; background:var(--ink); margin:0 auto; }
+  .swap .yh { font-family:'Archivo',sans-serif; font-weight:800; font-size:34px; margin:14px 0 22px; }
+  .sl { display:flex; justify-content:space-between; font-size:27px; margin-bottom:14px; }
+  .sl span { color:var(--muted); } .sl b { font-weight:700; }
+  .sl.big { font-size:34px; } .sl.big span { color:var(--ink); }
+  .sd { border-top:3px dashed var(--dash); margin:4px 0 16px; }
+  .sp { font-size:24px; border:3px solid var(--ink); padding:6px 8px; margin-top:8px; font-weight:700; }
+
+  /* extrato bonus */
+  .yard { position:relative; height:480px; margin-top:10px; }
+  .yard .back { position:absolute; right:0; top:0; width:500px; }
+  .yard .back img { width:100%; opacity:.5; display:block; }
+  .yard .front { position:absolute; left:0; top:96px; width:620px; }
+  .yard .front img { width:100%; display:block; }
+  .ptag { position:absolute; right:36px; top:300px; border:3px solid var(--ink); background:var(--paper); padding:6px 16px; text-align:center;
+    font-family:'Archivo',sans-serif; font-weight:800; font-size:34px; line-height:1.05; transform:rotate(4deg); transform-origin:center; }
+  .ptag small { font-family:'Courier Prime',monospace; font-weight:400; font-size:19px; letter-spacing:2px; }
+  .track { position:relative; height:70px; border:4px solid var(--ink); background:var(--paper); }
+  .track .eat { position:absolute; left:0; top:0; bottom:0; width:100%; background:var(--ink); transform-origin:left; }
+  .track .mk { position:absolute; top:70px; transform:translateX(-50%); text-align:center; line-height:1.05; padding-top:20px; font-size:22px; white-space:nowrap; }
+  .track .mk::before { content:''; position:absolute; left:50%; top:-4px; height:14px; border-left:4px solid var(--ink); }
+  .track .mk b { font-family:'Archivo',sans-serif; font-weight:800; display:block; font-size:26px; }
+  .track .mk small { color:var(--muted); font-size:20px; }
+  .card { border:4px solid var(--ink); padding:30px 30px 30px 110px; position:relative; font-family:'Archivo',sans-serif; font-weight:800; font-size:40px; line-height:1.18; background:var(--paper); }
+  .card i { position:absolute; left:26px; top:24px; font-style:normal; width:60px; height:60px; border:4px solid var(--ink); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:34px; }
+
+  /* extrato 4 */
+  .claim { font-size:38px; font-weight:700; margin:26px 0 0 20px; }
+  .rx { position:relative; display:inline-block; }
+  .rx i { position:absolute; left:-6px; top:50%; height:6px; background:var(--stamp); width:0; }
+
+  /* extrato 3 */
+  .carimg { text-align:center; } .carimg img { width:680px; }
+  .twocars { display:flex; justify-content:space-between; margin:0 0 30px; }
+  .twocars > div { width:390px; text-align:center; }
+  .twocars img { width:360px; display:block; margin:0 auto 10px; }
+  .twocars b { font-family:'Archivo',sans-serif; font-weight:800; font-size:34px; letter-spacing:1px; }
+  .row .v small { font-size:22px; font-weight:400; color:var(--muted); }
+  .hint { font-size:22px; color:var(--muted); text-align:right; margin:-30px 0 34px; }
+  .checks { display:grid; grid-template-columns:1fr 1fr; gap:34px 30px; margin-top:20px; }
+  .checks div { font-family:'Archivo',sans-serif; font-weight:800; font-size:40px; display:flex; align-items:center; gap:18px; }
+  .checks i { font-style:normal; width:54px; height:54px; border:4px solid var(--ink); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:30px; }
+  .duo { display:flex; justify-content:space-around; align-items:flex-end; height:470px; margin-top:20px; border-bottom:3px solid var(--ink); }
+  .duo .col { width:250px; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; position:relative; }
+  .duo .fill { width:100%; background:var(--ink); transform-origin:bottom; }
+  .duo .val { font-size:44px; font-weight:700; margin-bottom:12px; }
+  .duo b { position:absolute; bottom:-92px; font-family:'Archivo',sans-serif; font-weight:800; font-size:27px; text-align:center; line-height:1.1; }
+  .duo b small { font-family:'Courier Prime',monospace; font-weight:400; font-size:22px; color:var(--muted); }
+  .case { display:flex; justify-content:space-between; align-items:center; padding:30px 0; border-bottom:3px dashed var(--dash); }
+  .case .k { font-size:33px; color:var(--ink); line-height:1.25; }
+  .case .w { text-align:right; font-size:31px; font-weight:700; line-height:1.2; }
+  .case .w b { display:block; font-family:'Archivo',sans-serif; font-weight:800; font-size:38px; letter-spacing:1px; }
+
+  /* cena 8 */
+  .moral { font-family:'Archivo',sans-serif; font-weight:800; font-size:64px; line-height:1.12; text-align:center; }
+  .moral .u { position:relative; display:inline-block; }
+  .moral .u i { position:absolute; left:0; bottom:-4px; height:9px; background:var(--ink); width:0; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div class="receipt"></div>
+  <div class="rhead">
+    <div class="brand">EXTRATO BÔNUS · CARRO ENCALHADO</div>
+    <div class="sub">usado de R$ 80 mil · estimativa</div>
+  </div>
+  <div class="dashed" style="top:585px"></div>
+  <div class="dashed" style="top:1565px"></div>
+  <div class="barcode"></div>
+  <div class="foot">INVESTIDOR DO CERRADO · SALVA ESSE EXTRATO</div>
+
+  <!-- CENA 1 · gancho -->
+  <section class="scene" data-start="0" data-end="6">
+    <div class="cap" data-a="up" data-t="0"><span>Esse carro está parado há <em>90 dias</em>. Quanto ele já custou?</span></div>
+    <div class="body">
+      <div class="yard">
+        <div class="back" data-a="right" data-t=".1"><img src="img/dolphin-mini.png" alt=""></div>
+        <div class="front" data-a="left" data-t=".3"><img src="img/hb20.png" alt=""></div>
+        <div class="ptag" data-a="pop" data-t="1.0">R$ 80.000<br><small>NO PÁTIO</small></div>
+        <div class="stamp" data-a="stamp" data-t="3.6" style="left:200px; top:410px; font-size:44px; padding:4px 22px;">ENCALHADO</div>
+      </div>
+      <div data-a="fade" data-t="1.6" style="text-align:center; font-weight:700; font-size:104px; margin-top:34px"><span data-count="90" data-t="1.7" data-cd="1.8" data-suf=" dias">0 dias</span></div>
+      <div class="hint" data-a="fade" data-t="2.0" style="text-align:center; margin:4px 0 0">ilustração · usado de R$ 80 mil parado na loja</div>
+    </div>
+  </section>
+
+  <!-- CENA 2 · o extrato do pátio -->
+  <section class="scene" data-start="6" data-end="18">
+    <div class="cap" data-a="up" data-t="0"><span>O extrato<br>do pátio</span></div>
+    <div class="body">
+      <div class="row" style="grid-template-columns:1fr 320px" data-a="print" data-t=".4"><span class="k">Desvalorização</span><span class="v"><span data-count="680" data-t=".5" data-cd="1.5" data-pre="R$ ">R$ 0</span><small>/mês</small></span></div>
+      <div class="hint" data-a="fade" data-t="1.4" style="margin:-30px 0 34px">10,2% ao ano: queda média dos usados em 2026</div>
+      <div class="row" style="grid-template-columns:1fr 320px" data-a="print" data-t="3.0"><span class="k">Dinheiro parado</span><span class="v"><span data-count="1200" data-t="3.1" data-cd="1.5" data-pre="R$ ">R$ 0</span><small>/mês</small></span></div>
+      <div class="hint" data-a="fade" data-t="4.0" style="margin:-30px 0 34px">1,5% ao mês de custo de capital (estimativa)</div>
+      <div class="row" style="grid-template-columns:1fr 320px" data-a="print" data-t="5.6"><span class="k">IPVA (4%)</span><span class="v"><span data-count="267" data-t="5.7" data-cd="1.5" data-pre="R$ ">R$ 0</span><small>/mês</small></span></div>
+      <div class="sep" data-a="fade" data-t="7.6"></div>
+      <div class="row big" style="grid-template-columns:1fr 360px" data-a="print" data-t="7.8"><span class="k">Total</span><span class="v"><span data-count="2147" data-t="7.9" data-cd="1.5" data-pre="R$ ">R$ 0</span><small>/mês</small></span></div>
+      <div style="text-align:center; margin-top:14px"><span class="tag" data-a="pop" data-t="9.6" style="font-size:30px">R$ 72 POR DIA</span></div>
+    </div>
+  </section>
+
+  <!-- CENA 3 · a margem acaba -->
+  <section class="scene" data-start="18" data-end="30">
+    <div class="cap" data-a="up" data-t="0"><span>A margem da loja<br>acaba rápido</span></div>
+    <div class="body">
+      <div class="note" data-a="print" data-t=".4" style="font-size:34px">A loja ganha em média <b>10,4%</b> por carro</div>
+      <div data-a="fade" data-t="1.2" style="text-align:center; font-weight:700; font-size:92px; margin:10px 0 24px"><span data-count="8320" data-t="1.3" data-cd="1.5" data-pre="R$ ">R$ 0</span></div>
+      <div class="hint" data-a="fade" data-t="2.4" style="text-align:left; margin:0 0 8px">margem consumida pelo custo do carro parado</div>
+      <div class="track" data-a="fade" data-t="2.6">
+        <div class="eat" data-a="growx" data-t="3.4" data-d="4.4"></div>
+        <div class="mk" style="left:33%"><b>38 dias</b><small>giro normal</small></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:26px; color:var(--muted); margin-top:96px" data-a="fade" data-t="2.8"><span>dia 0</span><span>dia 116</span></div>
+      <div data-a="fade" data-t="3.4" style="text-align:center; font-weight:700; font-size:68px; margin-top:14px"><span data-count="116" data-t="3.4" data-cd="4.4" data-suf=" dias">0 dias</span></div>
+      <div class="stamp" data-a="stamp" data-t="8.4" data-rot="-4" style="left:60px; top:640px; width:700px; font-size:34px; line-height:1.15">DEPOIS DISSO,<br>A LOJA TRABALHA DE GRAÇA</div>
+    </div>
+  </section>
+
+  <!-- CENA 4 · o seu também -->
+  <section class="scene" data-start="30" data-end="38.4">
+    <div class="cap" data-a="up" data-t="0"><span>O seu também</span></div>
+    <div class="body">
+      <div class="note" data-a="print" data-t=".4" style="font-size:34px; text-align:left">Carro de R$ 80 mil que você<br>quase não usa:</div>
+      <div class="row big" style="grid-template-columns:1fr 360px; margin-top:34px" data-a="print" data-t="2.0"><span class="k">Por mês</span><span class="v"><span data-count="1585" data-t="2.1" data-cd="1.5" data-pre="R$ ">R$ 0</span></span></div>
+      <div class="row big" style="grid-template-columns:1fr 360px" data-a="print" data-t="4.2"><span class="k">Por ano</span><span class="v"><span data-count="19000" data-t="4.3" data-cd="1.5" data-pre="R$ ">R$ 0</span></span></div>
+      <div class="hint" data-a="fade" data-t="5.6">custo de oportunidade de 10% ao ano, como nos outros extratos</div>
+    </div>
+  </section>
+
+  <!-- CENA 5 · lições 2 e 3 -->
+  <section class="scene" data-start="38.4" data-end="49.4">
+    <div class="cap" data-a="up" data-t="0"><span>O que isso ensina</span></div>
+    <div class="body">
+      <div class="card" data-a="stamp" data-t=".5" data-rot="-1.5"><i>1</i>Preço certo no dia 1 custa menos que desconto no dia 90.</div>
+      <div class="card" data-a="stamp" data-t="5.2" data-rot="1.5" style="margin-top:48px"><i>2</i>Patrimônio que não vira dinheiro quando você precisa é promessa, não patrimônio.</div>
+    </div>
+  </section>
+
+  <!-- CENA 6 · quem compra -->
+  <section class="scene" data-start="49.4" data-end="56.4">
+    <div class="cap" data-a="up" data-t="0"><span>E se você<br>é o comprador?</span></div>
+    <div class="body">
+      <div class="note" data-a="print" data-t=".4" style="font-size:38px; text-align:left"><b>O tempo está do seu lado.</b></div>
+      <div class="row" style="grid-template-columns:1fr; margin-top:30px" data-a="print" data-t="2.2"><span class="k" style="font-size:38px; color:var(--ink)">Carro parado há meses rende mais abatimento.</span></div>
+      <div class="row" style="grid-template-columns:1fr" data-a="print" data-t="4.2"><span class="k" style="font-size:38px; color:var(--ink)">Janeiro e fevereiro são os meses mais fracos para o vendedor.</span></div>
+    </div>
+  </section>
+
+  <!-- CENA 7 · a pergunta + CTA -->
+  <section class="scene" data-start="56.4" data-end="65" data-fadeout="0.5">
+    <div class="body" style="display:flex; flex-direction:column; justify-content:center; align-items:center; gap:46px">
+      <div class="moral" style="font-size:56px">
+        <div data-a="up" data-t=".2">O que você tem</div>
+        <div data-a="up" data-t=".6"><span class="u">parado aí<i data-strike="1.3"></i></span>,</div>
+        <div data-a="up" data-t="1.0">pagando conta todo mês</div>
+        <div data-a="up" data-t="1.4">e esperando comprador?</div>
+      </div>
+      <div class="note" data-a="print" data-t="3.0" data-d=".9" style="font-size:36px">Comenta o que é.<br><b>Eu faço a conta.</b></div>
+      <div class="note" data-a="fade" data-t="4.2" style="font-size:20px">Segue pro Extrato #5: Uber x carro próprio.<br>Estimativas na legenda.</div>
+    </div>
+  </section>
+
+</div>
+<script>
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const easeBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const fmt = (n, dec) => n.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const num = (el, k, d) => el.dataset[k] !== undefined ? parseFloat(el.dataset[k]) : d;
+
+  const scenes = [...document.querySelectorAll('.scene')];
+  window.DURATION = Math.max(...scenes.map(s => +s.dataset.end));
+
+  function render(t) {
+    for (const s of scenes) {
+      const st = +s.dataset.start, en = +s.dataset.end, lt = t - st;
+      const last = s === scenes[scenes.length - 1];
+      if (t < st || t >= en + (last ? 1 : 0)) { s.style.opacity = 0; continue; }
+      const fin = easeOut(clamp(lt / .35));
+      const fo = num(s, 'fadeout', .3);
+      const fout = clamp((en - t) / fo);
+      s.style.opacity = Math.min(fin, fout);
+      s.style.transform = `translateY(${(1 - fin) * 40 + (1 - fout) * -30}px)`;
+
+      s.querySelectorAll('[data-a]').forEach(el => {
+        const p = clamp((lt - num(el, 't', 0)) / num(el, 'd', .45)), e = easeOut(p);
+        let o = e, tr = '', clip = '';
+        switch (el.dataset.a) {
+          case 'up': tr = `translateY(${(1 - e) * 40}px)`; break;
+          case 'left': tr = `translateX(${(1 - e) * -120}px)`; break;
+          case 'right': tr = `translateX(${(1 - e) * 120}px)`; break;
+          case 'print': o = p > 0 ? 1 : 0; clip = `inset(0 ${(1 - p) * 100}% 0 0)`; break;
+          case 'grow': o = 1; tr = `scaleY(${e})`; break;
+          case 'growx': o = 1; tr = `scaleX(${e})`; break;
+          case 'pop': tr = `scale(${p > 0 ? .4 + .6 * easeBack(p) : 0})`; break;
+          case 'stamp': {
+            const q = clamp((lt - num(el, 't', 0)) / .28), rot = num(el, 'rot', -8);
+            const shake = lt - num(el, 't', 0) > .28 ? Math.sin((lt - num(el, 't', 0)) * 60) * 6 * clamp(1 - (lt - num(el, 't', 0) - .28) / .3) : 0;
+            o = q > 0 ? Math.min(1, q * 2) : 0;
+            tr = `translate(${shake}px,0) rotate(${rot}deg) scale(${2.4 - 1.4 * q})`;
+            break;
+          }
+          case 'fade': break;
+        }
+        el.style.opacity = o; el.style.transform = tr; el.style.clipPath = clip;
+      });
+
+      s.querySelectorAll('[data-count]').forEach(el => {
+        const p = easeOut(clamp((lt - num(el, 't', 0)) / num(el, 'cd', 1)));
+        const from = num(el, 'from', 0), to = +el.dataset.count, dec = num(el, 'dec', 0);
+        const v = from + (to - from) * p;
+        el.textContent = (el.dataset.pre || '') + fmt(dec ? v : Math.round(v), dec) + (el.dataset.suf || '');
+      });
+
+      s.querySelectorAll('[data-dim]').forEach(el => {
+        el.style.opacity = 1 - .62 * easeOut(clamp((lt - +el.dataset.dim) / .4));
+        el.style.color = lt > +el.dataset.dim ? 'var(--muted)' : '';
+      });
+
+      s.querySelectorAll('[data-pulse]').forEach(el => {
+        const p = clamp((lt - +el.dataset.pulse) / .7);
+        el.style.display = 'inline-block';
+        el.style.transform = `scale(${1 + .28 * Math.sin(Math.PI * p)})`;
+        el.style.transformOrigin = 'right center';
+      });
+
+      s.querySelectorAll('[data-strike]').forEach(el => {
+        el.style.width = (easeOut(clamp((lt - +el.dataset.strike) / .4)) * 100) + '%';
+      });
+
+      const beam = s.querySelector('#beam');
+      if (beam) {
+        const bt = Math.max(0, lt - 1.2);
+        const ang = bt > 0 ? -14 * Math.exp(-bt * 1.6) * Math.cos(bt * 7) + 0.6 * (1 - Math.exp(-bt * 1.6)) : -14;
+        beam.setAttribute('transform', `rotate(${ang} 210 40)`);
+      }
+    }
+  }
+  window.render = render;
+  render(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 0);
+</script>
+</body>
+</html>

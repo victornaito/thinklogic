@@ -129,3 +129,8 @@ Premissas: carro de R$ 80 mil; queda de 10,2% ao ano (Vrum); custo de capital da
 - Elétricos e perda de valor (InfoMoney): https://www.infomoney.com.br/minhas-financas/carros-usados-seguem-em-alta-em-2026-mas-eletricos-ampliam-desvalorizacao/
 - Janeiro e fevereiro para comprar (Autopapo): https://autopapo.com.br/curta/janeiro-e-fevereiro-sao-os-melhores-meses-para-comprar-carro-usado-diz-especialista/
 - Tempo por motor (levantamento secundário): https://www.diariodolitoral.com.br/cotidiano/eletricos-flex-ou-hibridos-quais-vendem-mais-rapido-novo-estudo-revela/
+
+## Notas da produção (v1 animada)
+- **Fotos:** os sites de imagem estão bloqueados na rede desta sessão. Usei as duas fotos que o autor já tinha enviado (HB20 na frente e Dolphin Mini atrás, "um atrás do outro" no pátio), com a legenda "ilustração" na tela. Para trocar por outras, basta mandar 2 fotos com fundo limpo.
+- **Duração final:** 65 s, no ritmo lento (pelo menos 2,5 s por linha) e com os efeitos sonoros em -6 dB.
+- **Vídeo, sem a cena de "se você compra" curta:** a cena 6 ficou com 7 s.
