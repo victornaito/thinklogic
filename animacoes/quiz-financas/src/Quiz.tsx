@@ -105,7 +105,6 @@ const Stat: React.FC = () => {
         </div>
         <div style={{opacity: pop(f, F(3.4)), marginTop: 60, fontSize: 56, fontWeight: 900, color: BG, background: YEL, padding: '18px 44px', borderRadius: 60}}>Teste de 60 segundos 👇</div>
       </AbsoluteFill>
-      <div style={{position: 'absolute', bottom: 430, width: '100%', textAlign: 'center', fontSize: 28, color: '#B9A9E6', opacity: pop(f, F(1.6))}}>Fonte: [pesquisa, ano]</div>
     </AbsoluteFill>
   );
 };
