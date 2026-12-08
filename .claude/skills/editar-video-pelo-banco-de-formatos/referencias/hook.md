@@ -86,13 +86,25 @@ Em vídeo curto, a tela dividida é um padrão de primeira linha: o rosto manté
 
 Regras:
 - Divisão com linha fina (4 px) dourada `#c9a961` ou sem linha, com a prova sobre fundo `#0a0a0a`.
-- O rosto **segue o rastreio**: o recorte da metade dele fica centrado no rosto a cada quadro, para o Victor não sair do enquadramento quando se mexe.
+- O recorte da metade do rosto fica centrado no rosto. Se o Victor se mexe bastante, use o rastreio para o recorte acompanhar; com ele parado, a posição fixa basta.
 - Texto do hook na emenda das duas metades ou no terço de cima, nunca nos 20% de baixo.
 - Entra com o hook ou com o dado e dura enquanto a prova precisa ser lida (2 a 8 s); depois volta para o rosto em tela cheia para respirar. Dá para voltar a ela várias vezes no vídeo, sempre com a mesma variação.
 
 ## Motion tracking (rosto, mãos, corpo)
 
-O vídeo do Victor é rastreado (`efeitos-video-dinamico/scripts/rastrear.py`) e os elementos podem acompanhar o corpo do começo ao fim:
+**Opcional, decidido vídeo a vídeo.** No hook ele pode ser uma boa opção, mas não é obrigatório: muitos hooks funcionam melhor sem ele. No plano, diga se usa ou não e por quê, em uma linha.
+
+Vale usar quando:
+- o Victor se mexe no quadro (anda, inclina, gesticula muito) e o zoom ou a tela dividida perderiam o rosto;
+- o gesto é parte da mensagem (aponta para o número, conta nos dedos);
+- um elemento precisa ficar colado no corpo por vários segundos.
+
+Não precisa quando:
+- câmera e pessoa estão paradas: posição fixa tirada do quadro de referência dá o mesmo resultado;
+- o hook é prova em tela cheia (print, gráfico, manchete) ou tela dividida com enquadramento estável;
+- o elemento aparece por menos de 1 s.
+
+Quando usado, o vídeo é rastreado com `efeitos-video-dinamico/scripts/rastrear.py`, só nas partes e nos trechos necessários:
 
 | Uso | Parte | Exemplo |
 |---|---|---|
@@ -119,8 +131,8 @@ Use 2 ou 3 no hook curto e 4 a 6 no hook longo, sem repetir o mesmo seguido.
 | Print com destaque | print real, zoom no campo, círculo vermelho desenhando | CapCut Highlight / PASRAH; `sem-capcut.md` |
 | Manchete | recorte de notícia entrando torto, com sombra | `efeitos-video-dinamico`: Mural de manchete; formato `noticia` |
 | Mockup de celular | o app dentro de um celular que entra girando | `efeitos-video-dinamico`: Mockup de celular / Dentro do app |
-| Tela dividida | rosto em cima e prova embaixo, ou A x B lado a lado (ver seção acima) | Remotion com recorte centrado no rosto rastreado; formatos `placar`, `dois-caminhos`, `tela-pip` |
-| Elemento preso ao corpo | número na ponta do dedo, card que acompanha o rosto | motion tracking (`rastrear.py` + `Seguir`) |
+| Tela dividida | rosto em cima e prova embaixo, ou A x B lado a lado (ver seção acima) | Remotion com recorte centrado no rosto (fixo ou rastreado); formatos `placar`, `dois-caminhos`, `tela-pip` |
+| Elemento preso ao corpo (opcional) | número na ponta do dedo, card que acompanha o rosto | motion tracking (`rastrear.py` + `Seguir`), só se o vídeo pedir |
 | B-roll relâmpago | 0,4 a 0,8 s de vídeo de apoio entre duas frases | plano de imagens e vídeos |
 | Punch-in e speed ramp | zoom seco no rosto; aceleração no B-roll | etapa 4 (câmera) |
 | Carimbo ou selo | o veredito batendo na tela | Extrato `stamp`; CapCut Fast Swoosh Pop |
