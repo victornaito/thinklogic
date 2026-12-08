@@ -1,0 +1,9 @@
+{
+  "name": "motor-extrato",
+  "private": true,
+  "type": "module",
+  "description": "Motor da série Extrato. Rode npm install aqui uma vez por máquina.",
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

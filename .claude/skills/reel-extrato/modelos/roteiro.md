@@ -1,0 +1,38 @@
+# Extrato #{{N}}: <título> (v1, aguardando aprovação)
+
+Simulação em **<cidade>, <mês/ano>**. Comparação: **<opção A>** x **<opção B>**.
+Formato: vídeo vertical 1080x1920, 55 a 70 s, estilo extrato. Ritmo lento (pelo menos 2,5 s por linha de tabela), efeitos sonoros baixos.
+
+## Resultado em uma frase
+<a conclusão, com a condição que vira o jogo. Ex.: "Abaixo de X, A vence; acima, B.">
+
+## A crença que o vídeo corrige
+<o que as pessoas acham ou a conta que circula, e onde ela erra>
+
+## Dados reais (fontes no fim)
+| Dado | Valor |
+|---|---|
+| | |
+
+## Estimativas (aparecem como estimativa na legenda)
+- Investimento: 10% a.a. líquido, como no resto da série.
+- <outras premissas>
+
+## A conta
+| | A | B |
+|---|---:|---:|
+| | | |
+
+## Cenas
+| # | Tempo | Título na tela | O que entra | Por quê |
+|---|---|---|---|---|
+| 1 | 0 a ~5 s | <gancho com o resultado> | | |
+| 2 | | | | |
+| … | | <virada: "Mas…"> | | |
+| último | | <regra prática + CTA de comentário> | | |
+
+## Legenda
+<rascunho da legenda, com premissas e fontes. Sem travessão.>
+
+## Fontes
+- <fonte, data>

@@ -11,24 +11,24 @@ Repositório de Reels, carrosséis e roteiros sobre finanças pessoais. Tudo é 
 | `roteiros/<tema>/` | `ROTEIRO.md` (estratégia, premissas, texto) e `narracao/` em blocos. |
 | `carrosseis/<tema>/` | `BRIEF.md`, `STORYBOARD.md`, `IMAGENS.md`, `contas.py`, `src/slide-NN.html` + `base.css`/`base.js`, `resultados/`. |
 | `dist/` | Skills empacotadas em `.zip` para subir no claude.ai. |
-| `.claude/skills/` | Skills do projeto (`efeitos-video-dinamico`, `editar-video-pelo-banco-de-formatos`). |
+| `.claude/skills/` | Skills do projeto (`reel-extrato`, `efeitos-video-dinamico`, `editar-video-pelo-banco-de-formatos`). |
 
 ## Pipeline da série Extrato (`posts/<tema>/`)
 
-Arquivos: `roteiro.md` → `post.html` (cenas em `.scene[data-start]`, animações em `data-a`, `data-t`, `data-d`, `data-count`, `data-pulse`, `data-strike`; expõe `window.render(t)` e `window.DURATION`) → `events.mjs` → `trilha.py` → `render.mjs`.
+Use a skill `reel-extrato` (`.claude/skills/reel-extrato/`). O motor dela serve todos os episódios: cada pasta só tem `roteiro.md`, `post.html`, `extrato.json`, `img/` e as saídas.
 
 ```bash
-cd posts/<tema>
-node render.mjs --stills 0,5.4,12      # stills para revisar quadros antes do render
-node events.mjs                        # lê os tempos do post.html -> events.json
-python3 trilha.py                      # música + efeitos sintetizados -> trilha.wav
-node render.mjs                        # quadro a quadro, 30 fps, 1080x1920 -> <tema>.mp4
-ffmpeg -i <tema>.mp4 -i trilha.wav -c:v copy -c:a aac -shortest <tema>-com-som.mp4   # junta vídeo e som
+M=.claude/skills/reel-extrato/motor
+bash    $M/novo.sh <tema> <episodio-base>          # episódio novo a partir de um parecido
+node    $M/checar.mjs posts/<tema> --imagens       # zonas seguras, tempo de leitura, travessão, volume
+node    $M/render.mjs posts/<tema> --rascunho      # prévia rápida 540x960
+node    $M/events.mjs posts/<tema>                 # tempos das animações -> events.json
+python3 $M/trilha.py  posts/<tema>                 # música + efeitos -> trilha.wav
+node    $M/render.mjs posts/<tema>                 # <nome>.mp4 final
+python3 $M/juntar.py  posts/<tema>                 # <nome>-com-som.mp4 a -14 LUFS, pico -1 dBTP
 ```
 
-A junção de vídeo e som ainda não tem script próprio: o comando acima é o padrão a usar.
-
-Um episódio novo começa copiando a pasta do episódio anterior mais parecido. Troque o nome de saída padrão dentro de `render.mjs`. `trilha.wav` e `node_modules/` ficam fora do git.
+Os `render.mjs`, `events.mjs` e `trilha.py` dentro de cada episódio antigo são cópias de antes do motor (geram o mesmo resultado). Para trabalho novo, use o motor.
 
 Regras da série (vêm dos roteiros aprovados):
 - Pelo menos 2,5 s por linha de texto na tela. Ritmo lento, efeitos sonoros baixos.
