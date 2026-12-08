@@ -67,6 +67,7 @@ Todo roteiro (curto ou longo) abre com a seção **"Hook"**: 5 opções de tipos
 - Reels, TikTok, Shorts: hook de 0 a 3 s (até 7 s), mudança visual a cada 0,7 a 1,2 s.
 - YouTube: hook de 30 a 60 s com abertura fria, teaser do vídeo (pergunta sem resposta), por que importa e mapa em cards; vinheta só depois do hook.
 - O hook é sempre LER, e o vídeo precisa pagar a promessa dele.
+- Os elementos de edição profissional (tela dividida com vídeo ou animação de contexto, cards, tabelas, gráficos, motion tracking, B-roll, transições, som) valem para o vídeo todo, não só para o hook, seguindo a referência escolhida: `.claude/skills/editar-video-pelo-banco-de-formatos/referencias/elementos-visuais.md`.
 
 ## Roteiro em tópicos: o que ler e o que falar do seu jeito
 

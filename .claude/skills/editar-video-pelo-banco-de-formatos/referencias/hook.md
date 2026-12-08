@@ -73,69 +73,9 @@ Regras do teaser:
 - Guarde a resposta principal para o payoff; o teaser mostra o número sem contexto ou a pergunta.
 - Ordem do teaser: do mais curioso para o mais forte, terminando no maior gancho.
 
-## Tela dividida (padrão forte no Instagram)
+## Elementos visuais no hook
 
-Em vídeo curto, a tela dividida é um padrão de primeira linha: o rosto mantém a confiança e a outra metade entrega a prova ao mesmo tempo, sem tirar o Victor da tela.
-
-| Variação | Layout 1080x1920 | Quando |
-|---|---|---|
-| **Rosto em cima, prova embaixo** | metade de cima: rosto (recorte centrado no rosto rastreado); metade de baixo: print, gráfico, tabela ou B-roll | hook e explicação de dado; a mais usada |
-| **Prova em cima, rosto embaixo** | invertida | quando a prova é o gancho (o print abre o vídeo) |
-| **A x B lado a lado** | duas colunas de 540 px, cada uma com um lado da comparação; rosto pequeno em círculo no centro ou ausente | comparação (formatos `placar`, `dois-caminhos`) |
-| **Rosto + reação** | rosto ocupando 60% e um quadro menor com o que ele comenta | notícia, print de rede social (formato `noticia`) |
-
-Regras:
-- Divisão com linha fina (4 px) dourada `#c9a961` ou sem linha, com a prova sobre fundo `#0a0a0a`.
-- O recorte da metade do rosto fica centrado no rosto. Se o Victor se mexe bastante, use o rastreio para o recorte acompanhar; com ele parado, a posição fixa basta.
-- Texto do hook na emenda das duas metades ou no terço de cima, nunca nos 20% de baixo.
-- Entra com o hook ou com o dado e dura enquanto a prova precisa ser lida (2 a 8 s); depois volta para o rosto em tela cheia para respirar. Dá para voltar a ela várias vezes no vídeo, sempre com a mesma variação.
-
-## Motion tracking (rosto, mãos, corpo)
-
-**Opcional, decidido vídeo a vídeo.** No hook ele pode ser uma boa opção, mas não é obrigatório: muitos hooks funcionam melhor sem ele. No plano, diga se usa ou não e por quê, em uma linha.
-
-Vale usar quando:
-- o Victor se mexe no quadro (anda, inclina, gesticula muito) e o zoom ou a tela dividida perderiam o rosto;
-- o gesto é parte da mensagem (aponta para o número, conta nos dedos);
-- um elemento precisa ficar colado no corpo por vários segundos.
-
-Não precisa quando:
-- câmera e pessoa estão paradas: posição fixa tirada do quadro de referência dá o mesmo resultado;
-- o hook é prova em tela cheia (print, gráfico, manchete) ou tela dividida com enquadramento estável;
-- o elemento aparece por menos de 1 s.
-
-Quando usado, o vídeo é rastreado com `efeitos-video-dinamico/scripts/rastrear.py`, só nas partes e nos trechos necessários:
-
-| Uso | Parte | Exemplo |
-|---|---|---|
-| Zoom e punch-in que seguem o rosto | `rosto.centro` | o zoom do hook não perde o rosto se ele se mexer |
-| Card ou tabela ao lado do rosto | `rosto.caixa` | o card fica sempre a 40 px da orelha, mesmo andando |
-| Texto ou número preso à mão | `mao.direita.indicador` | ele aponta e "R$ 28.850" aparece na ponta do dedo |
-| Círculo ou seta no gesto | `mao.*.palma` | mostra 3 dedos e cada dedo ganha um item da lista |
-| Elemento no ombro ou atrás da pessoa | `corpo.centro_ombros` + recorte | título atrás da cabeça (com o recorte do fundo) |
-| Tela dividida estável | `rosto.caixa` | a metade do rosto acompanha o rosto |
-
-Planeje no roteiro os gestos que vão receber elemento ("aqui você aponta para cima à direita"), para o Victor gravar sabendo. Gesto pensado rende mais que tracking em gesto aleatório.
-
-## Elementos visuais para o hook (e re-ganchos)
-
-Use 2 ou 3 no hook curto e 4 a 6 no hook longo, sem repetir o mesmo seguido.
-
-| Elemento | Como fica | Feito com |
-|---|---|---|
-| Card ao lado do rosto | rosto no terço esquerdo, card com o dado ocupando o resto | Remotion (overlay com alpha) ou CapCut: modelos de texto + forma |
-| Tabela lateral | 2 colunas A x B entrando linha a linha ao lado do rosto | Remotion; base: componentes do Extrato (`.row`, `data-count`) |
-| Número contando | o valor sobe de 0 até o número final em 0,8 a 1,2 s | Remotion `data-count`, efeito "Gráfico subindo" |
-| Gráfico subindo | linha ou barras crescendo, com o ponto final destacado | `efeitos-video-dinamico`: Gráfico subindo |
-| Lista revelada | itens entrando um a um, com check | `efeitos-video-dinamico`: Checklist; formato `lista-revelada` |
-| Print com destaque | print real, zoom no campo, círculo vermelho desenhando | CapCut Highlight / PASRAH; `sem-capcut.md` |
-| Manchete | recorte de notícia entrando torto, com sombra | `efeitos-video-dinamico`: Mural de manchete; formato `noticia` |
-| Mockup de celular | o app dentro de um celular que entra girando | `efeitos-video-dinamico`: Mockup de celular / Dentro do app |
-| Tela dividida | rosto em cima e prova embaixo, ou A x B lado a lado (ver seção acima) | Remotion com recorte centrado no rosto (fixo ou rastreado); formatos `placar`, `dois-caminhos`, `tela-pip` |
-| Elemento preso ao corpo (opcional) | número na ponta do dedo, card que acompanha o rosto | motion tracking (`rastrear.py` + `Seguir`), só se o vídeo pedir |
-| B-roll relâmpago | 0,4 a 0,8 s de vídeo de apoio entre duas frases | plano de imagens e vídeos |
-| Punch-in e speed ramp | zoom seco no rosto; aceleração no B-roll | etapa 4 (câmera) |
-| Carimbo ou selo | o veredito batendo na tela | Extrato `stamp`; CapCut Fast Swoosh Pop |
+O hook usa a mesma biblioteca do vídeo todo (`elementos-visuais.md`: tela dividida, animações de contexto, cards, tabelas, gráficos, motion tracking e o resto), só que com a densidade mais alta: 2 ou 3 elementos no hook curto, 4 a 6 no longo, cada mudança com som, sem repetir o mesmo seguido. A receita do formato escolhido continua mandando.
 
 ## Som do hook
 
