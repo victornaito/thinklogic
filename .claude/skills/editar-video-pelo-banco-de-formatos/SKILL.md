@@ -58,6 +58,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 - Transcreva com tempo por palavra.
 - Remova silêncios, respirações longas, gaguejadas, frases repetidas e takes errados. Mantenha a melhor versão de cada frase.
 - Ajuste o ritmo ao formato (ex.: corte seco a cada frase no `palavra-gif`, respiro maior no `extrato`).
+- Use os cortes profissionais de `referencias/transicoes.md` (jump cut com punch-in, J-cut, L-cut, match cut). Nesta etapa só há cortes; transições visíveis entram no plano.
 - Confirme que o gancho está nos primeiros 1,5 s. Se a melhor frase de gancho está no meio do bruto, proponha trazê-la para o início.
 
 **Entrega para revisão:**
@@ -75,6 +76,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 - Para cada beat, defina: tempo de entrada e saída, frase falada, elemento visual (camada da receita, texto na tela, dado, B-roll, overlay), item do kit CapCut ou componente Remotion, e o motivo em uma linha.
 - Todo número na tela tem fonte. Liste a fonte no plano.
 - Regras de retenção: nada de 4 s sem mudança visual, re-gancho entre 40 e 60% da duração, payoff e CTA visíveis nos últimos 15%.
+- Transições: marque no plano as 2 a 4 trocas de bloco que ganham transição visível, com estilo, duração em quadros e som, pelo mapa "por momento do vídeo" de `referencias/transicoes.md`. O resto é corte seco.
 - Direção de movimento (skill `motion-design`, ver "Motion design" abaixo): para cada beat, anote a emoção-alvo (o que a pessoa deve sentir) e o movimento principal (posição, escala, rotação ou opacidade). Na primeira vez, aplique a identidade de movimento da marca; se o formato pedir outra personalidade, proponha no plano.
 
 **Entrega para revisão:** `02-plano/plano.md` com a tabela de beats, e uma contact sheet do vídeo cortado com os pontos de entrada marcados.
@@ -89,7 +91,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 - Kit CapCut primeiro: itens do kit do formato e a lista `capcut_gratis_base`. Itens Pro só quando o formato depende deles, avisando antes.
 - Respeite as zonas seguras do Reels: nada importante nos 20% de baixo nem na faixa direita dos botões.
 - Use só a estrutura da referência, nunca imagem, frase, personagem ou áudio de terceiros.
-- Antes de animar, carregue a skill `motion-design` e siga a identidade de movimento da marca: easing de entrada desacelerando, de saída acelerando, nunca linear em deslocamento, coreografia com o elemento principal entrando primeiro. Antes de entregar, passe o `reference/quality-checklist.md` dela em cada animação.
+- Antes de animar, carregue a skill `motion-design` e siga a identidade de movimento da marca: easing de entrada desacelerando, de saída acelerando, nunca linear em deslocamento, coreografia com o elemento principal entrando primeiro. Antes de entregar, passe o `reference/quality-checklist.md` dela em cada animação e o checklist de `referencias/transicoes.md` nas transições.
 
 **Entrega para revisão:** prévia `03-animacoes/vN.mp4` (cortes + animações, em resolução reduzida se o render for pesado) e um still de cada animação, com a zona segura desenhada por cima.
 
@@ -112,6 +114,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 
 **Objetivo:** o áudio que sustenta a edição sem competir com a voz.
 
+- Toda transição visível tem som (whoosh, ruído de falha, silêncio antes da virada), 6 a 10 dB abaixo da voz, conforme `referencias/transicoes.md`.
 - Efeitos sonoros casados com os eventos visuais (entrada de texto, contagem, corte, risco, impacto do payoff). Menos é mais: nem toda animação precisa de som.
 - Trilha da receita (Epidemic Sound quando houver; sem áudio de terceiros).
 - Mixagem: voz em -14 LUFS, pico -1 dBTP, trilha 18 a 26 dB abaixo da voz, duck da trilha sob a fala.
@@ -147,6 +150,7 @@ A skill foi escrita para interface de app (botões, modais), em milissegundos. E
 ## Regras
 
 - Uma etapa por vez, sempre com revisão. Pedido de "faz tudo de uma vez" só pula a espera se o Victor disser isso explicitamente, e mesmo assim entregue as prévias de cada etapa juntas para ele conferir.
+- Transições: um ou dois estilos por vídeo, nada da lista "evitar" de `referencias/transicoes.md`.
 - Sem travessão, sem cara de IA. Nunca ação específica como dica.
 - Marca: fundo #0a0a0a, dourado #c9a961, creme #f2ede0, vermelho #ff0030. Fontes Bricolage Grotesque, JetBrains Mono, Work Sans.
 - Para novos vídeos no banco, atualizar o mapa e republicar o artefato.

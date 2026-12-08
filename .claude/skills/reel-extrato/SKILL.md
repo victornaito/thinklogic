@@ -100,6 +100,7 @@ O Extrato já tem uma linguagem de movimento aprovada. Ela é a identidade da s�
 - **Três camadas:** principal = a linha sendo impressa; secundária = número contando, `dim` e `strike`; ambiente = a trilha. O papel fica parado de propósito, porque ajuda a ler. Não adicione movimento de fundo.
 - **Regra do 1/3:** no máximo um terço dos elementos da cena se movendo ao mesmo tempo. Os dois números de uma linha podem contar juntos (é uma unidade só); linhas diferentes, nunca.
 - **Um clímax por cena:** no máximo um `stamp` ou `pop` por cena. O carimbo grande fica para o veredito.
+- **Transição entre cenas:** o Extrato tem um estilo só: a cena sai em 0,3 s subindo 30 px e a próxima entra em 0,35 s subindo 40 px, sobre o cupom que fica parado. Não traga transições do catálogo do Banco de formatos (`editar-video-pelo-banco-de-formatos/referencias/transicoes.md`). A virada é marcada pelo som (silêncio e impacto), não por uma transição diferente.
 - **Nunca linear** em deslocamento. Linear só no preenchimento de barra de progresso.
 - **Creator MCP:** a skill sugere esse conector para exportar MP4 ou Lottie. Aqui o render é o `render.mjs`; não sugira.
 
