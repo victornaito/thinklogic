@@ -1,6 +1,6 @@
-# Plano de imagens
+# Plano de imagens e vídeos
 
-Faz parte da etapa 2 (plano das animações). Toda cena que precisa de imagem (B-roll, fundo, objeto recortado, print de prova, capa) entra no plano **antes** de gerar qualquer coisa. Entrega: `02-plano/imagens.md`, no formato do fim deste arquivo. Modelo de referência já usado no projeto: `carrosseis/carro-quitado/IMAGENS.md`.
+Faz parte da etapa 2 (plano das animações). Toda cena que precisa de imagem ou de vídeo de apoio (B-roll, fundo, objeto recortado, print de prova, gravação de tela, capa) entra no plano **antes** de gerar qualquer coisa. Entrega: `02-plano/imagens.md`, no formato do fim deste arquivo. Modelo de referência já usado no projeto: `carrosseis/carro-quitado/IMAGENS.md`.
 
 ## Ordem: primeiro o que já existe, depois gerar
 
@@ -24,6 +24,48 @@ Reaproveitar exige: resolução suficiente para 1080x1920 (ou para o recorte que
 ChatGPT e InnerAI não estão conectados ao Claude. Se um dia estiverem, eles podem ser chamados direto, mas a ordem de preferência continua a mesma.
 
 **Custo (Higgsfield):** antes de gerar, consulte o saldo (`balance`) e estime (`estimate_image_cost`). Mostre o orçamento total no plano (cenas × variações × créditos) e só gere depois do ok do Victor na revisão da etapa 2. Sem saldo, o plano sai com os prompts prontos e status "não gerada", como no `IMAGENS.md` do carro quitado.
+
+## Imagem ou vídeo?
+
+Para cada beat, decida antes de procurar. **Sugira vídeo** quando:
+- o beat fica 3 s ou mais na tela sem outro movimento (nem fala no rosto, nem animação);
+- a ação é o assunto: pagar, abastecer, digitar, contar dinheiro, passar o cartão, rolar o app;
+- o beat pede clima ou passagem de tempo (rua à noite, trânsito, calendário virando);
+- é demonstração: gravação de tela do app, da planilha, da corretora (essa é do Victor).
+
+**Fique na imagem** quando: é prova (print), é objeto recortado sobre um fundo (padrão do Extrato), precisa de controle exato do enquadramento ou do mesmo objeto em várias cenas, ou o beat dura menos de 2 s.
+
+Na tabela do plano, a coluna "Precisa de" diz **imagem** ou **vídeo**, e quando a escolha for vídeo, uma linha explica por quê.
+
+## Vídeo: opções para o Victor escolher
+
+Para cada beat de vídeo, ofereça **3 a 5 opções numeradas** e deixe a escolha com o Victor; ele também pode responder com a própria referência (link, arquivo ou "eu gravo"). Nunca escolha sozinho.
+
+Onde procurar, nesta ordem:
+1. **Do Victor:** gravações de tela e takes já feitos. Se o beat pede algo que ele pode gravar em 1 minuto (o app, a nota fiscal, a bomba do posto), sugira que ele grave: é real e sem custo.
+2. **Gerações anteriores no Higgsfield** (`show_generations`, `show_medias`).
+3. **Banco de vídeos com licença livre para uso comercial:** Pexels, Pixabay, Mixkit (busca na web). Confira a licença na página de cada clipe.
+4. **Gerar no Higgsfield** (`generate_video`): de preferência animando uma imagem aprovada (mantém a consistência), 5 a 8 s, 9:16, câmera lenta e realista. Estime o custo (`estimate_video_cost`) e mostre antes.
+
+Cada opção na lista traz: número, link ou id, duração, resolução e orientação, licença, custo (se gerar) e uma linha dizendo por que serve ao beat. Exemplo:
+
+```
+I5 · 00:31 re-gancho · vídeo (ação: abastecer é o assunto da frase)
+  1. Pexels "gas station night pump" · 12 s · 2160x3840 vertical · licença Pexels · bomba em close, luz fria
+  2. Pixabay "fuel nozzle car" · 9 s · 1920x1080 (recorta para 9:16 no centro) · licença Pixabay
+  3. Higgsfield: animar a I3 aprovada, empurrão lento de câmera · 6 s · ~N créditos
+  4. Você grava no posto: 5 s com o celular na vertical, a mão tirando a bomba
+  → escolha um número ou mande a sua referência
+```
+
+Critérios para entrar na lista:
+- **Licença** que permite uso comercial em rede social. Nunca trecho de outro criador, de TV, de filme ou do YouTube.
+- **Resolução:** vertical 1080x1920 ou mais; horizontal só se o recorte 9:16 do centro funcionar (diga onde corta).
+- **Duração:** pelo menos o beat mais 1 s de folga de cada lado.
+- Sem logo ou marca em destaque, sem rosto reconhecível em primeiro plano (salvo o Victor), sem texto queimado.
+- Mesma cor e luz das outras cenas; o filtro do plano vai uniformizar, mas não salva clipe muito diferente.
+
+Depois da escolha, o clipe vai para `assets/` do projeto, e a linha do plano muda para "em uso" com o caminho, o link de origem e a licença.
 
 ## Fórmula do prompt
 
@@ -58,6 +100,7 @@ Orçamento: N imagens novas × V variações × C créditos = TOTAL créditos (s
 | I2 | 00:14 prova | print da carteira | do Victor | pedir ao Victor | | aguardando |
 | I3 | 00:31 re-gancho | posto de gasolina à noite, bomba em primeiro plano | gerar | prompt P3 abaixo | Higgsfield nano_banana_pro 2k 9:16 · 2 var | não gerada |
 | I4 | 00:48 payoff | ícone de cofrinho em traço dourado | gerar | prompt P4 abaixo | ChatGPT (Victor gera) | não gerada |
+| I5 | 00:31 re-gancho | vídeo: mão tirando a bomba de gasolina (ação é o assunto) | opções | lista de opções I5 abaixo | Victor escolhe | aguardando escolha |
 
 ## P3 · posto à noite (âncora)
 <prompt completo>

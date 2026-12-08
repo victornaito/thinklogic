@@ -49,6 +49,18 @@ Regras da série (vêm dos roteiros aprovados):
 - Nunca recomendar um ativo ou ação específica como dica. É comparação e educação, não recomendação.
 - Legendas em `legenda.md`; roteiros marcam versão e status ("v1, aguardando aprovação").
 
+## Roteiro: sempre com o texto do teleprompter
+
+Todo roteiro gerado aqui (qualquer skill de roteiro, qualquer formato) termina com a seção **"Texto para o teleprompter"**, e o mesmo texto vai num arquivo `teleprompter.txt` na pasta do roteiro, pronto para colar no app.
+
+- Só o que é falado, na ordem, sem rubrica, sem nome de cena, sem markdown no `.txt`.
+- Um bloco por cena ou beat, separado por linha em branco. No roteiro, cada bloco leva por cima o número da cena e a duração estimada (cerca de 2,5 palavras por segundo).
+- Linhas curtas: até 40 caracteres, quebrando em pausa natural de respiração. Uma ideia por linha.
+- `/` marca pausa curta; `//` pausa longa (antes da virada e do CTA). Palavra de ênfase em MAIÚSCULAS, no máximo uma por frase.
+- Números escritos como se falam: "R$ 28.850" vira "vinte e oito mil e oitocentos e cinquenta reais"; "10% a.a." vira "dez por cento ao ano".
+- O texto do teleprompter tem que bater palavra por palavra com o falado no roteiro; se mudar um, mude o outro.
+- Vídeo sem narração (como o Extrato hoje): a seção traz a locução opcional que acompanha as cenas, no mesmo tempo delas, para uma versão narrada.
+
 ## Como trabalhar aqui
 
 - Edição de vídeo é feita por etapas com revisão do Victor em cada uma (ver skill `editar-video-pelo-banco-de-formatos`). Não junte etapas.

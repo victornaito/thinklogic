@@ -36,6 +36,7 @@ cat > "$PARA/extrato.json" <<EOF
 }
 EOF
 sed "s/{{N}}/$NUM/g" "$MOTOR/../modelos/roteiro.md" > "$PARA/roteiro.md"
+: > "$PARA/teleprompter.txt"
 printf 'node_modules/\ntrilha.wav\nstill-*.png\nzonas-cena-*.png\nrascunho*.mp4\n' > "$PARA/.gitignore"
 
 echo "ok: posts/$NOVO (Extrato #$NUM, base: $BASE)"

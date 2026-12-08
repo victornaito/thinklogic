@@ -40,6 +40,16 @@ Orçamento: <N novas × V variações × C créditos = total> (saldo: <S>)
 |---|---|---|---|---|---|---|
 | I1 | 1 | | | | | |
 
+## Texto para o teleprompter
+Locução opcional para uma versão narrada, no tempo das cenas. Regras no `CLAUDE.md` (seção "Roteiro: sempre com o texto do teleprompter"). O mesmo texto vai em `teleprompter.txt`.
+
+**Cena 1 · ~5 s**
+<linha curta de até 40 caracteres>
+<linha> /
+
+**Cena 2 · ~8 s**
+<...>
+
 ## Legenda
 <rascunho da legenda, com premissas e fontes. Sem travessão.>
 

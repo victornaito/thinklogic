@@ -55,7 +55,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 
 **Objetivo:** a fala limpa e no ritmo da receita, sem nenhum efeito ainda.
 
-- Transcreva com tempo por palavra.
+- Transcreva com tempo por palavra. Se existir `teleprompter.txt` do roteiro, compare com a transcrição e aponte frase que faltou ou saiu diferente.
 - Remova silêncios, respirações longas, gaguejadas, frases repetidas e takes errados. Mantenha a melhor versão de cada frase.
 - Ajuste o ritmo ao formato (ex.: corte seco a cada frase no `palavra-gif`, respiro maior no `extrato`).
 - Use os cortes profissionais de `referencias/transicoes.md` (jump cut com punch-in, J-cut, L-cut, match cut). Nesta etapa só há cortes; transições visíveis entram no plano.
@@ -75,7 +75,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 - Divida o vídeo em beats pela receita (gancho, desenvolvimento, re-gancho, payoff, CTA).
 - Para cada beat, defina: tempo de entrada e saída, frase falada, elemento visual (camada da receita, texto na tela, dado, B-roll, overlay), item do kit CapCut ou componente Remotion, e o motivo em uma linha.
 - Todo número na tela tem fonte. Liste a fonte no plano.
-- **Plano de imagens** (`referencias/plano-de-imagens.md`): para cada beat que precisa de imagem, procure primeiro nas referências existentes (repositório, gerações anteriores do Higgsfield, prints e fotos do Victor). Só o que faltar vira imagem nova: Higgsfield (o Claude gera), ChatGPT ou InnerAI (o Claude escreve o prompt, o Victor gera). Inclua o orçamento em créditos. Nada é gerado antes do ok desta etapa.
+- **Plano de imagens e vídeos** (`referencias/plano-de-imagens.md`): para cada beat, decida se pede imagem ou vídeo; quando vídeo for melhor, sugira e traga 3 a 5 opções numeradas para o Victor escolher (ou ele manda a referência). Para cada beat que precisa de imagem, procure primeiro nas referências existentes (repositório, gerações anteriores do Higgsfield, prints e fotos do Victor). Só o que faltar vira imagem nova: Higgsfield (o Claude gera), ChatGPT ou InnerAI (o Claude escreve o prompt, o Victor gera). Inclua o orçamento em créditos. Nada é gerado antes do ok desta etapa.
 - Regras de retenção: nada de 4 s sem mudança visual, re-gancho entre 40 e 60% da duração, payoff e CTA visíveis nos últimos 15%.
 - Kit CapCut: para cada beat, escolha em `referencias/kit-capcut.md`, pelo nome exato, a fonte, o modelo de texto, a transição e o efeito sonoro, e um filtro para o vídeo todo. Prefira itens **Padrão**; **Moderação** no máximo uma vez; nunca **Evitar**. Item Pro sempre com o substituto gratuito ao lado.
 - Transições: marque no plano as 2 a 4 trocas de bloco que ganham transição visível, com estilo, duração em quadros e som, pelo mapa "por momento do vídeo" de `referencias/transicoes.md`. O resto é corte seco.
@@ -83,7 +83,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 
 **Entrega para revisão:** `02-plano/plano.md` com a tabela de beats, `02-plano/capcut.md` (lista por tempo do que aplicar no CapCut, no formato do fim de `kit-capcut.md`), `02-plano/imagens.md` (o que reaproveita, o que gera, prompts e custo), e uma contact sheet do vídeo cortado com os pontos de entrada marcados.
 
-**O que pedir ao Victor:** "Os dados e textos estão certos? Tem beat sobrando ou faltando? Algum elemento não combina com o que você está falando? Aprova as imagens a reaproveitar, os prompts e o custo das novas?"
+**O que pedir ao Victor:** "Os dados e textos estão certos? Tem beat sobrando ou faltando? Algum elemento não combina com o que você está falando? Aprova as imagens a reaproveitar, os prompts e o custo das novas? Qual opção de vídeo em cada beat?"
 
 ## Etapa 3 · Animações
 
