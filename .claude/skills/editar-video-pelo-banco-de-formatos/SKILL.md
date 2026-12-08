@@ -90,7 +90,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 
 - Overlays com alpha em Remotion (ProRes 4444 ou PNG sequence), na marca: fundo #0a0a0a, dourado #c9a961, creme #f2ede0, vermelho #ff0030; fontes Bricolage Grotesque, JetBrains Mono, Work Sans.
 - Kit CapCut primeiro: itens do kit do formato, a lista `capcut_gratis_base` e o padrão de qualidade de `referencias/kit-capcut.md`. Itens Pro só quando o formato depende deles, avisando antes.
-- O Claude não opera o CapCut: o Victor aplica a lista `02-plano/capcut.md`. O que for overlay em Remotion o Claude entrega pronto, com alpha, para importar no CapCut.
+- **Aplicação no CapCut** (ver "Executar e conferir no CapCut" abaixo): com o computador do Victor conectado e o controle de tela ligado, o Claude aplica a lista `02-plano/capcut.md` e depois confere item por item. Sem o controle de tela, o Victor aplica a lista. Overlays em Remotion entram como arquivos com alpha importados no CapCut.
 - Respeite as zonas seguras do Reels: nada importante nos 20% de baixo nem na faixa direita dos botões.
 - Use só a estrutura da referência, nunca imagem, frase, personagem ou áudio de terceiros.
 - Antes de animar, carregue a skill `motion-design` e siga a identidade de movimento da marca: easing de entrada desacelerando, de saída acelerando, nunca linear em deslocamento, coreografia com o elemento principal entrando primeiro. Antes de entregar, passe o `reference/quality-checklist.md` dela em cada animação e o checklist de `referencias/transicoes.md` nas transições.
@@ -135,6 +135,35 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 ## Índice dos formatos (id: nome)
 
 escada: Escada de valores. lista-revelada: Lista revelada. tabela-fixa: Tabela fixa sobre B-roll. extrato: Extrato comparativo. palavra-gif: Frase palavra a palavra com cenas. dois-caminhos: Dois caminhos animados. podcast: Corte estilo podcast. pb-impacto: P&B com frase de impacto. placar: Placar A x B com barras. trailer: Trailer cinematográfico. tipografia: Tipografia cinética. prova: História com prova na tela. pilares: Explicador com pilares. grafico-corrida: Gráfico de corrida animado. noticia: Fala com recortes de notícia. tela-pip: Tutorial de tela com seu rosto. vinheta: Vinheta motion 16:9. yt-talking-cutaways: YouTube falando com recortes. yt-infografico-animado: YouTube infográfico sem rosto. yt-host-pip-dados: YouTube você no canto com dados. yt-colagem-recorte: YouTube colagem de recortes rasgados. yt-consultoria-quadro: Aulinha no quadro branco.
+
+## Executar e conferir no CapCut (controle de tela)
+
+Usado nas etapas 3, 4 e 5 quando o computador do Victor está conectado com o controle de tela (skill `computer-use`). O Claude faz, depois revisa, e só então entrega para a revisão do Victor.
+
+**Antes de começar**
+- Peça acesso só ao CapCut (e ao explorador de arquivos, se precisar importar overlays). Nunca clique em links de dentro do app.
+- Trabalhe numa **cópia do projeto** (Duplicar projeto, nome `<projeto> · etapa N · vN`). O original fica intocado até a aprovação.
+- Arquivos gerados aqui (overlays, trilha) precisam estar no computador do Victor: confirme o caminho antes de importar.
+
+**Executar**
+- Siga `02-plano/capcut.md` de cima para baixo, um item por vez: posicione o cursor no tempo, aplique, ajuste duração, intensidade e volume conforme a linha.
+- Item que não existe no app, é Pro sem assinatura ou mudou de nome: use o substituto do `kit-capcut.md` e anote. Nunca invente um item fora da lista.
+- Salve a cada bloco de 5 itens.
+
+**Conferir (obrigatório, depois de aplicar tudo)**
+- Volte ao início e, para cada linha da lista, posicione o cursor no tempo e faça uma captura da linha do tempo e da prévia.
+- Compare com o mapeado: o item certo, no tempo certo (tolerância de 2 quadros), com a duração, a fonte, a cor, a intensidade e o volume pedidos, e fora das zonas seguras.
+- Corrija o que divergir e confira de novo essa linha.
+- Exporte uma prévia em 720p e assista do começo ao fim procurando: transição sobre número em leitura, som alto demais, texto cortado, item esquecido.
+
+**Entrega para o Victor:** a tabela de conferência `03-animacoes/conferencia-vN.md`:
+
+| Tempo | Item mapeado | Aplicado | Status | Observação |
+|---|---|---|---|---|
+| 00:12.4 | Modelos › Highlight "R$ 28.850" | Highlight, Poppins-Bd, #ff0030 | ✓ | |
+| 00:21.0 | Para a esquerda 0,25 s + Woosh Sfx | Para a esquerda 0,3 s | ajustado | CapCut não aceita 0,25 s |
+
+…mais a prévia exportada e as capturas dos itens com observação. Só depois do ok do Victor a cópia vira a versão da etapa.
 
 ## Motion design (skill `motion-design`, da LottieFiles)
 
