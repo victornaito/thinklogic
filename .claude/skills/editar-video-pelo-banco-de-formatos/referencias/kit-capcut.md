@@ -100,10 +100,10 @@ Volume do efeito 6 a 10 dB abaixo da voz. Não ponha som em toda animação; pon
 Para cada beat, uma linha no `02-plano/capcut.md`:
 
 ```
-00:12.4  Texto › Modelos › Highlight   "R$ 28.850"   fonte Poppins-Bd, círculo #ff0030
+00:12.4  Texto › Modelos › Highlight   "R$ 28.850"   fonte Poppins-Bd, círculo #ff0030   ref: galeria #print-destaque
 00:12.4  Áudio › Efeitos › Fast Swoosh Pop 01   -8 dB
-00:21.0  Transições › Para a esquerda   0,25 s   + Woosh Sfx
+00:21.0  Transições › Para a esquerda   0,25 s   + Woosh Sfx   ref: galeria #empurrar
 00:00    Filtros › Ouro 200   30%   (vídeo todo)
 ```
 
-Ordenado por tempo, para o Victor aplicar de cima para baixo no CapCut. Itens Pro marcados com (Pro), cada um com o substituto gratuito ao lado.
+Ordenado por tempo, para o Victor aplicar de cima para baixo no CapCut. Todo item visual leva o código da galeria (`galeria/README.md`), para conferir o movimento esperado. Itens Pro marcados com (Pro), cada um com o substituto gratuito ao lado.

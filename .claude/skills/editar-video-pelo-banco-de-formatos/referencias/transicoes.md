@@ -2,6 +2,8 @@
 
 Base: artigo "20 transições de vídeo que transformam sua edição" (Clipchamp, ago/2025), resumido com as próprias palavras e adaptado para @victornaito.financas. O artigo não traz durações nem quando evitar; isso foi acrescentado aqui com regras de edição usadas em Reels de educação financeira.
 
+Cada transição abaixo tem clipe na galeria (`galeria/clipes/<código>.gif`): corte seco `#corte-seco`, jump cut `#jump-cut`, J-cut e L-cut `#j-cut`, match cut `#match-cut`, empurrar `#empurrar`, exchange `#exchange`, zoom in `#zoom-in`, desfocado cruzado `#desfocado-cruzado`, fade para preto `#fade-preto`, apagamento `#apagamento`, apagamento diagonal `#apagamento-diagonal`, revelar `#revelar-meio`, virar página `#virar-pagina`, falha `#falha`, persianas `#persianas`. Punch-in: `#punch-in`; corte no zoom: `#corte-zoom`.
+
 ## Regra número 1: a maioria das trocas é corte seco
 
 Transição é pontuação, não decoração. Num Reel falado de 60 s, o normal é:

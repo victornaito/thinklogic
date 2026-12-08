@@ -14,6 +14,8 @@ visual) e notas de implementação em Remotion.
 **Peso:** *pesado* = muda a tela inteira, conta no limite de densidade. *tempero* = rápido,
 pode repetir, serve para preencher os vãos de 4 s.
 
+Cada efeito tem clipe curto com nome e código na galeria da skill `editar-video-pelo-banco-de-formatos` (`galeria/clipes/<código>.gif`, índice em `galeria/README.md`): #orbita, #parede-posts, #dentro-app, #saindo-tela, #zoom-digital, #mockup-celular, #checklist, #mural-manchete, #corte-zoom, #grafico-subindo, #revelacao, #chroma-key, #recorte-papel, #rabisco-vivo, #vertigem, #capa-revista, #letra-vidro. Na marca do Victor, siga a seção "Tratamento profissional (sem cara de IA)" de `referencias/elementos-visuais.md` daquela skill.
+
 ## Tabela rápida
 
 | # | Efeito | ✂ | Registro | Peso | Duração | Gatilho típico na fala | Melhor posição |
