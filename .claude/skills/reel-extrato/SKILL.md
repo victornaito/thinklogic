@@ -1,6 +1,6 @@
 ---
 name: reel-extrato
-description: "Produz episódios da série Extrato de @victornaito.financas (Reel 1080x1920 no estilo cupom fiscal comparando duas escolhas de dinheiro, ex.: elétrico x combustão, assinar x comprar) do roteiro ao MP4 com som, em etapas com revisão e checagem automática de zona segura, tempo de leitura, travessão e volume (-14 LUFS). Use quando pedirem um Extrato novo, \"próximo Extrato\", \"faz um vídeo comparando X e Y no estilo extrato\", para mexer num episódio em posts/, re-renderizar, refazer a trilha ou checar um episódio antes de publicar. Não use para Reels filmados (editar-video-pelo-banco-de-formatos, efeitos-video-dinamico) nem para carrosséis."
+description: "Produz episódios da série Extrato de @victornaito.financas (Reel 1080x1920 no estilo cupom fiscal comparando duas escolhas de dinheiro, ex.: elétrico x combustão, assinar x comprar) do roteiro ao MP4 com som, em etapas com revisão e checagem automática de zona segura, tempo de leitura, travessão e volume (-14 LUFS). Use quando pedirem um Extrato novo, \"próximo Extrato\", \"faz um vídeo comparando X e Y no estilo extrato\", para mexer num episódio em posts/, re-renderizar, refazer a trilha ou checar um episódio antes de publicar. Usa a skill motion-design para a linguagem de movimento. Não use para Reels filmados (editar-video-pelo-banco-de-formatos, efeitos-video-dinamico) nem para carrosséis."
 ---
 
 # Reel Extrato
@@ -53,6 +53,7 @@ Nunca junte duas etapas numa resposta. Comece cada entrega com a linha de progre
 - Reescreva as cenas do `post.html` a partir do roteiro aprovado. Reaproveite os componentes que já existem (`.row`, `.case`, `.duo`, `.chart`, `.stamp`, `.tag`, `.moral`) antes de criar CSS novo.
 - Ritmo: pelo menos 2,5 s entre linhas de tabela, a última frase da cena com tempo de ser lida antes do corte, no máximo 5 palavras por segundo na cena.
 - Ajuste `virada_cena` no `extrato.json`.
+- Movimento: carregue a skill `motion-design` e siga a gramática do Extrato (seção "Motion design" abaixo). Componente novo só entra se seguir essa gramática; passe o `reference/quality-checklist.md` da skill em cada um.
 - Rode `checar.mjs --imagens` e corrija todos os erros antes de mostrar.
 
 **Entrega:** os PNG `zonas-cena-N.png` e o resultado da checagem (erros zerados, avisos explicados). **Pergunte:** "Os textos e números estão certos? Alguma cena está cheia demais?"
@@ -74,6 +75,33 @@ Nunca junte duas etapas numa resposta. Comece cada entrega com a linha de progre
 - Atualize o título do `roteiro.md` para "aprovado".
 
 **Entrega:** `<nome>-com-som.mp4`, `legenda.md`, capa sugerida e a saída da checagem.
+
+## Motion design (skill `motion-design`, da LottieFiles)
+
+O Extrato já tem uma linguagem de movimento aprovada. Ela é a identidade da série: use a skill para entender por que ela funciona e para criar peças novas dentro dela, não para trocá-la.
+
+**Personalidade e material.** Corporate com material **papel** (tabela de materiais da skill: duração 1,0x, overshoot de 3 a 5%). É um cupom sendo impresso: firme, sem quique, sem brilho.
+
+**Gramática atual do `post.html`** (`easeOut` cúbico, que desacelera na chegada):
+
+| Animação | Uso | Duração | Por quê, na skill |
+|---|---|---|---|
+| `print` | linha de cupom sendo impressa (recorte da esquerda para a direita) | 0,45 s; até 0,9 s em frase | movimento com direção = progresso |
+| `up` | título da cena e frase de moral | 0,45 s, sobe 40 px | entrada padrão, desacelera |
+| `left` / `right` | os dois lados da comparação entrando juntos | 0,45 s, 120 px | movimento e contramovimento: um contra o outro |
+| `data-count` | números contando | 1 a 1,5 s | revelação dramática (600 a 1200 ms) |
+| `stamp` | o veredito | 0,28 s de impacto + tremor | o único momento com overshoot: antecipação e follow-through |
+| `pop` | etiqueta de conclusão | 0,45 s, `easeBack` | ênfase por escala |
+| `data-dim` | apaga o perdedor da linha | 0,4 s | staging: o olho vai para quem venceu |
+| `data-strike` | risca uma premissa errada | 0,4 s | estado mudou, com movimento e não só opacidade |
+
+**Adaptações da skill para o Extrato:**
+- **Duração x tempo na tela:** a tabela da skill vale para a animação. Quanto tempo a linha fica parada é a regra da série (2,5 s entre linhas e o tempo de leitura da checagem).
+- **Três camadas:** principal = a linha sendo impressa; secundária = número contando, `dim` e `strike`; ambiente = a trilha. O papel fica parado de propósito, porque ajuda a ler. Não adicione movimento de fundo.
+- **Regra do 1/3:** no máximo um terço dos elementos da cena se movendo ao mesmo tempo. Os dois números de uma linha podem contar juntos (é uma unidade só); linhas diferentes, nunca.
+- **Um clímax por cena:** no máximo um `stamp` ou `pop` por cena. O carimbo grande fica para o veredito.
+- **Nunca linear** em deslocamento. Linear só no preenchimento de barra de progresso.
+- **Creator MCP:** a skill sugere esse conector para exportar MP4 ou Lottie. Aqui o render é o `render.mjs`; não sugira.
 
 ## O que a checagem olha
 
