@@ -90,7 +90,10 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 
 - Overlays com alpha em Remotion (ProRes 4444 ou PNG sequence), na marca: fundo #0a0a0a, dourado #c9a961, creme #f2ede0, vermelho #ff0030; fontes Bricolage Grotesque, JetBrains Mono, Work Sans.
 - Kit CapCut primeiro: itens do kit do formato, a lista `capcut_gratis_base` e o padrão de qualidade de `referencias/kit-capcut.md`. Itens Pro só quando o formato depende deles, avisando antes.
-- **Aplicação no CapCut** (ver "Executar e conferir no CapCut" abaixo): com o computador do Victor conectado e o controle de tela ligado, o Claude aplica a lista `02-plano/capcut.md` e depois confere item por item. Sem o controle de tela, o Victor aplica a lista. Overlays em Remotion entram como arquivos com alpha importados no CapCut.
+- **Onde a edição é feita, nesta ordem:**
+  1. **CapCut no PC do Victor**, pelo controle de tela (ver "Executar e conferir no CapCut" abaixo). É sempre a primeira tentativa.
+  2. **Só se o PC não for possível** (computador não conectado, controle de tela desligado ou recusado, CapCut ausente ou travando): a mesma edição em código, com os equivalentes de `referencias/sem-capcut.md`. Avise numa linha antes, dizendo o motivo. Não use o plano B por ser mais rápido.
+  Nos dois caminhos o plano é o mesmo `02-plano/capcut.md` e a conferência item por item é obrigatória. Overlays em Remotion entram no CapCut como arquivos com alpha.
 - Respeite as zonas seguras do Reels: nada importante nos 20% de baixo nem na faixa direita dos botões.
 - Use só a estrutura da referência, nunca imagem, frase, personagem ou áudio de terceiros.
 - Antes de animar, carregue a skill `motion-design` e siga a identidade de movimento da marca: easing de entrada desacelerando, de saída acelerando, nunca linear em deslocamento, coreografia com o elemento principal entrando primeiro. Antes de entregar, passe o `reference/quality-checklist.md` dela em cada animação e o checklist de `referencias/transicoes.md` nas transições.
