@@ -76,10 +76,11 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 - Para cada beat, defina: tempo de entrada e saída, frase falada, elemento visual (camada da receita, texto na tela, dado, B-roll, overlay), item do kit CapCut ou componente Remotion, e o motivo em uma linha.
 - Todo número na tela tem fonte. Liste a fonte no plano.
 - Regras de retenção: nada de 4 s sem mudança visual, re-gancho entre 40 e 60% da duração, payoff e CTA visíveis nos últimos 15%.
+- Kit CapCut: para cada beat, escolha em `referencias/kit-capcut.md`, pelo nome exato, a fonte, o modelo de texto, a transição e o efeito sonoro, e um filtro para o vídeo todo. Prefira itens **Padrão**; **Moderação** no máximo uma vez; nunca **Evitar**. Item Pro sempre com o substituto gratuito ao lado.
 - Transições: marque no plano as 2 a 4 trocas de bloco que ganham transição visível, com estilo, duração em quadros e som, pelo mapa "por momento do vídeo" de `referencias/transicoes.md`. O resto é corte seco.
 - Direção de movimento (skill `motion-design`, ver "Motion design" abaixo): para cada beat, anote a emoção-alvo (o que a pessoa deve sentir) e o movimento principal (posição, escala, rotação ou opacidade). Na primeira vez, aplique a identidade de movimento da marca; se o formato pedir outra personalidade, proponha no plano.
 
-**Entrega para revisão:** `02-plano/plano.md` com a tabela de beats, e uma contact sheet do vídeo cortado com os pontos de entrada marcados.
+**Entrega para revisão:** `02-plano/plano.md` com a tabela de beats, `02-plano/capcut.md` (lista por tempo do que aplicar no CapCut, no formato do fim de `kit-capcut.md`), e uma contact sheet do vídeo cortado com os pontos de entrada marcados.
 
 **O que pedir ao Victor:** "Os dados e textos estão certos? Tem beat sobrando ou faltando? Algum elemento não combina com o que você está falando?"
 
@@ -88,7 +89,8 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 **Objetivo:** produzir os elementos aprovados no plano, exatamente como descritos.
 
 - Overlays com alpha em Remotion (ProRes 4444 ou PNG sequence), na marca: fundo #0a0a0a, dourado #c9a961, creme #f2ede0, vermelho #ff0030; fontes Bricolage Grotesque, JetBrains Mono, Work Sans.
-- Kit CapCut primeiro: itens do kit do formato e a lista `capcut_gratis_base`. Itens Pro só quando o formato depende deles, avisando antes.
+- Kit CapCut primeiro: itens do kit do formato, a lista `capcut_gratis_base` e o padrão de qualidade de `referencias/kit-capcut.md`. Itens Pro só quando o formato depende deles, avisando antes.
+- O Claude não opera o CapCut: o Victor aplica a lista `02-plano/capcut.md`. O que for overlay em Remotion o Claude entrega pronto, com alpha, para importar no CapCut.
 - Respeite as zonas seguras do Reels: nada importante nos 20% de baixo nem na faixa direita dos botões.
 - Use só a estrutura da referência, nunca imagem, frase, personagem ou áudio de terceiros.
 - Antes de animar, carregue a skill `motion-design` e siga a identidade de movimento da marca: easing de entrada desacelerando, de saída acelerando, nunca linear em deslocamento, coreografia com o elemento principal entrando primeiro. Antes de entregar, passe o `reference/quality-checklist.md` dela em cada animação e o checklist de `referencias/transicoes.md` nas transições.
@@ -103,7 +105,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 
 - Punch-in e zoom digital nas frases de ênfase, zoom out no respiro, reenquadramento quando o rosto sai do centro.
 - Alterne o registro: depois de um overlay pesado, volte para o rosto cru antes do próximo movimento.
-- Correção de cor básica e consistência entre takes.
+- Correção de cor básica e consistência entre takes; depois, o filtro escolhido no plano (`kit-capcut.md`, seção 4), igual em todos os takes, com intensidade de 20 a 40%.
 - Não aplique zoom em cima de uma animação que já tem movimento próprio.
 
 **Entrega para revisão:** `04-camera/vN.mp4` e a lista de movimentos (tempo, tipo, intensidade).
@@ -114,6 +116,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 
 **Objetivo:** o áudio que sustenta a edição sem competir com a voz.
 
+- Efeitos sonoros do CapCut pelos nomes de `kit-capcut.md`, seção 5.
 - Toda transição visível tem som (whoosh, ruído de falha, silêncio antes da virada), 6 a 10 dB abaixo da voz, conforme `referencias/transicoes.md`.
 - Efeitos sonoros casados com os eventos visuais (entrada de texto, contagem, corte, risco, impacto do payoff). Menos é mais: nem toda animação precisa de som.
 - Trilha da receita (Epidemic Sound quando houver; sem áudio de terceiros).
