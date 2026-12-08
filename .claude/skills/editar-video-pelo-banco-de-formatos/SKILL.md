@@ -1,0 +1,136 @@
+---
+name: "editar-video-pelo-banco-de-formatos"
+description: "Ao editar um vídeo, oferece o seletor do Banco de formatos (busca, 5 em 5, formato próprio) e monta a edição pela receita mapeada, em 5 etapas com revisão (cortes, plano das animações, animações, câmera, efeitos sonoros), com elementos CapCut."
+---
+
+# Editar vídeo pelo Banco de formatos
+
+Use sempre que o pedido for editar, montar ou deixar dinâmico um vídeo (Reels, TikTok, Shorts, YouTube) de @victornaito.financas.
+
+A edição acontece em etapas. **Cada etapa termina com uma entrega para revisão e só avança com o ok do Victor.** Nunca junte duas etapas numa resposta só e nunca pule a revisão, mesmo que a etapa pareça simples. Corrigir um corte depois do áudio pronto custa refazer tudo que veio depois dele.
+
+```
+0 FORMATO → 1 CORTES → 2 PLANO DAS ANIMAÇÕES → 3 ANIMAÇÕES → 4 CÂMERA → 5 EFEITOS SONOROS → FINAL
+              ✓ revisão     ✓ revisão               ✓ revisão     ✓ revisão   ✓ revisão         ✓ revisão
+```
+
+## Controle das etapas
+
+Na pasta do projeto do vídeo, mantenha `etapas.json`:
+
+```json
+{
+  "video": "bruto.mp4",
+  "formato": { "principal": "extrato", "alternativos": ["placar"] },
+  "etapa_atual": 2,
+  "etapas": {
+    "1-cortes":            { "status": "aprovado", "versao": 2, "entrega": "01-cortes/v2.mp4", "notas": "tirar a gaguejada em 0:14" },
+    "2-plano-animacoes":   { "status": "em_revisao", "versao": 1, "entrega": "02-plano/plano.md" },
+    "3-animacoes":         { "status": "pendente" },
+    "4-camera":            { "status": "pendente" },
+    "5-efeitos-sonoros":   { "status": "pendente" }
+  }
+}
+```
+
+- Status: `pendente`, `em_andamento`, `em_revisao`, `aprovado`.
+- Toda resposta de entrega começa com uma linha de progresso, por exemplo: `Etapa 2 de 5 · Plano das animações · v1 · aguardando sua revisão`.
+- Ao retomar um projeto, leia `etapas.json` primeiro e continue de onde parou. Não refaça etapas aprovadas.
+- Se uma etapa aprovada precisar mudar, volte a ela, gere nova versão e marque as etapas seguintes como `pendente` (diga quais serão refeitas antes de mexer).
+- Guarde cada versão (`v1`, `v2`...). Não sobrescreva entregas já revisadas.
+
+## Etapa 0 · Formato e receita
+
+1. Antes de qualquer edição, mostre o seletor de formatos inline (show_widget) com todos os formatos do banco:
+   - campo de texto que filtra ao digitar (nome, uso, proporção)
+   - lista que mostra 5 itens e carrega mais 5 ao rolar (com botão Mostrar mais 5)
+   - clique marca até 3: o primeiro é o principal, os outros alternativos
+   - caixa Usar um formato próprio, fora do banco, com campo de descrição
+   - botão que devolve a escolha ao chat com sendPrompt
+2. Leia a receita dos formatos escolhidos em `edicao/mapa-de-edicao.json` do artefato Banco de formatos (slug b709000d-f5c3-42dd-b0a1-3fbc78940f1e, read_file) ou em `E:\Videos\Edicao\Investimentos\Referencias\_analise\mapa-de-edicao.json`. Não reanalise os vídeos de referência.
+3. Formato próprio: rode a mesma análise no vídeo do usuário (ffprobe, cortes com scene detect, silêncio, LUFS, contact sheet), monte a receita no mesmo esquema e pergunte se salva no banco.
+4. Crie `etapas.json` e resuma em 3 linhas o que a receita pede (ritmo, camadas, áudio). Siga para a etapa 1 só depois do ok.
+
+## Etapa 1 · Cortes
+
+**Objetivo:** a fala limpa e no ritmo da receita, sem nenhum efeito ainda.
+
+- Transcreva com tempo por palavra.
+- Remova silêncios, respirações longas, gaguejadas, frases repetidas e takes errados. Mantenha a melhor versão de cada frase.
+- Ajuste o ritmo ao formato (ex.: corte seco a cada frase no `palavra-gif`, respiro maior no `extrato`).
+- Confirme que o gancho está nos primeiros 1,5 s. Se a melhor frase de gancho está no meio do bruto, proponha trazê-la para o início.
+
+**Entrega para revisão:**
+- `01-cortes/vN.mp4` (só os cortes, áudio original)
+- tabela de cortes: trecho removido, tempo no bruto, motivo
+- duração final x duração alvo da receita
+
+**O que pedir ao Victor:** "O texto ficou completo? Algum corte comeu palavra ou mudou o sentido? O gancho está certo?"
+
+## Etapa 2 · Plano das animações
+
+**Objetivo:** decidir *o que* entra na tela e *quando*, antes de produzir qualquer coisa. É a etapa mais barata para mudar de ideia.
+
+- Divida o vídeo em beats pela receita (gancho, desenvolvimento, re-gancho, payoff, CTA).
+- Para cada beat, defina: tempo de entrada e saída, frase falada, elemento visual (camada da receita, texto na tela, dado, B-roll, overlay), item do kit CapCut ou componente Remotion, e o motivo em uma linha.
+- Todo número na tela tem fonte. Liste a fonte no plano.
+- Regras de retenção: nada de 4 s sem mudança visual, re-gancho entre 40 e 60% da duração, payoff e CTA visíveis nos últimos 15%.
+
+**Entrega para revisão:** `02-plano/plano.md` com a tabela de beats, e uma contact sheet do vídeo cortado com os pontos de entrada marcados.
+
+**O que pedir ao Victor:** "Os dados e textos estão certos? Tem beat sobrando ou faltando? Algum elemento não combina com o que você está falando?"
+
+## Etapa 3 · Animações
+
+**Objetivo:** produzir os elementos aprovados no plano, exatamente como descritos.
+
+- Overlays com alpha em Remotion (ProRes 4444 ou PNG sequence), na marca: fundo #0a0a0a, dourado #c9a961, creme #f2ede0, vermelho #ff0030; fontes Bricolage Grotesque, JetBrains Mono, Work Sans.
+- Kit CapCut primeiro: itens do kit do formato e a lista `capcut_gratis_base`. Itens Pro só quando o formato depende deles, avisando antes.
+- Respeite as zonas seguras do Reels: nada importante nos 20% de baixo nem na faixa direita dos botões.
+- Use só a estrutura da referência, nunca imagem, frase, personagem ou áudio de terceiros.
+
+**Entrega para revisão:** prévia `03-animacoes/vN.mp4` (cortes + animações, em resolução reduzida se o render for pesado) e um still de cada animação, com a zona segura desenhada por cima.
+
+**O que pedir ao Victor:** "Texto legível no celular? Algum número ou palavra errada? Timing de entrada e saída certo?"
+
+## Etapa 4 · Câmera
+
+**Objetivo:** dar movimento ao rosto e aos trechos sem animação.
+
+- Punch-in e zoom digital nas frases de ênfase, zoom out no respiro, reenquadramento quando o rosto sai do centro.
+- Alterne o registro: depois de um overlay pesado, volte para o rosto cru antes do próximo movimento.
+- Correção de cor básica e consistência entre takes.
+- Não aplique zoom em cima de uma animação que já tem movimento próprio.
+
+**Entrega para revisão:** `04-camera/vN.mp4` e a lista de movimentos (tempo, tipo, intensidade).
+
+**O que pedir ao Victor:** "Algum zoom está exagerado ou cortando a cabeça? O ritmo ficou cansativo em algum trecho?"
+
+## Etapa 5 · Efeitos sonoros e mixagem
+
+**Objetivo:** o áudio que sustenta a edição sem competir com a voz.
+
+- Efeitos sonoros casados com os eventos visuais (entrada de texto, contagem, corte, risco, impacto do payoff). Menos é mais: nem toda animação precisa de som.
+- Trilha da receita (Epidemic Sound quando houver; sem áudio de terceiros).
+- Mixagem: voz em -14 LUFS, pico -1 dBTP, trilha 18 a 26 dB abaixo da voz, duck da trilha sob a fala.
+
+**Entrega para revisão:** `05-sons/vN.mp4` e a medição de loudness (LUFS integrado, pico) do arquivo.
+
+**O que pedir ao Victor:** "Algum som está alto ou chato? A trilha atrapalha a fala em algum ponto?"
+
+## Final · Exportação
+
+- 1080x1920 30fps (YouTube 1920x1080). Corte, cor e áudio finais no CapCut quando o formato pedir.
+- Checklist antes de entregar: zonas seguras livres, dado com fonte na tela, loudness dentro do alvo, primeiro quadro já em movimento, último quadro com CTA.
+- Entregue o arquivo final, a capa (frame sugerido) e um rascunho de legenda. Marque tudo como `aprovado` em `etapas.json` só depois do ok final.
+
+## Índice dos formatos (id: nome)
+
+escada: Escada de valores. lista-revelada: Lista revelada. tabela-fixa: Tabela fixa sobre B-roll. extrato: Extrato comparativo. palavra-gif: Frase palavra a palavra com cenas. dois-caminhos: Dois caminhos animados. podcast: Corte estilo podcast. pb-impacto: P&B com frase de impacto. placar: Placar A x B com barras. trailer: Trailer cinematográfico. tipografia: Tipografia cinética. prova: História com prova na tela. pilares: Explicador com pilares. grafico-corrida: Gráfico de corrida animado. noticia: Fala com recortes de notícia. tela-pip: Tutorial de tela com seu rosto. vinheta: Vinheta motion 16:9. yt-talking-cutaways: YouTube falando com recortes. yt-infografico-animado: YouTube infográfico sem rosto. yt-host-pip-dados: YouTube você no canto com dados. yt-colagem-recorte: YouTube colagem de recortes rasgados. yt-consultoria-quadro: Aulinha no quadro branco.
+
+## Regras
+
+- Uma etapa por vez, sempre com revisão. Pedido de "faz tudo de uma vez" só pula a espera se o Victor disser isso explicitamente, e mesmo assim entregue as prévias de cada etapa juntas para ele conferir.
+- Sem travessão, sem cara de IA. Nunca ação específica como dica.
+- Marca: fundo #0a0a0a, dourado #c9a961, creme #f2ede0, vermelho #ff0030. Fontes Bricolage Grotesque, JetBrains Mono, Work Sans.
+- Para novos vídeos no banco, atualizar o mapa e republicar o artefato.
