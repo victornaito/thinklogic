@@ -1,6 +1,6 @@
 ---
 name: "editar-video-pelo-banco-de-formatos"
-description: "Ao editar um vídeo, oferece o seletor do Banco de formatos (busca, 5 em 5, formato próprio) e monta a edição pela receita mapeada, em 5 etapas com revisão (cortes, plano das animações, animações, câmera, efeitos sonoros), com elementos CapCut."
+description: "Ao editar um vídeo, oferece o seletor do Banco de formatos (busca, 5 em 5, formato próprio) e monta a edição pela receita mapeada, em 5 etapas com revisão (cortes, plano das animações, animações, câmera, efeitos sonoros), com elementos CapCut e direção de movimento pela skill motion-design."
 ---
 
 # Editar vídeo pelo Banco de formatos
@@ -75,6 +75,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 - Para cada beat, defina: tempo de entrada e saída, frase falada, elemento visual (camada da receita, texto na tela, dado, B-roll, overlay), item do kit CapCut ou componente Remotion, e o motivo em uma linha.
 - Todo número na tela tem fonte. Liste a fonte no plano.
 - Regras de retenção: nada de 4 s sem mudança visual, re-gancho entre 40 e 60% da duração, payoff e CTA visíveis nos últimos 15%.
+- Direção de movimento (skill `motion-design`, ver "Motion design" abaixo): para cada beat, anote a emoção-alvo (o que a pessoa deve sentir) e o movimento principal (posição, escala, rotação ou opacidade). Na primeira vez, aplique a identidade de movimento da marca; se o formato pedir outra personalidade, proponha no plano.
 
 **Entrega para revisão:** `02-plano/plano.md` com a tabela de beats, e uma contact sheet do vídeo cortado com os pontos de entrada marcados.
 
@@ -88,6 +89,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 - Kit CapCut primeiro: itens do kit do formato e a lista `capcut_gratis_base`. Itens Pro só quando o formato depende deles, avisando antes.
 - Respeite as zonas seguras do Reels: nada importante nos 20% de baixo nem na faixa direita dos botões.
 - Use só a estrutura da referência, nunca imagem, frase, personagem ou áudio de terceiros.
+- Antes de animar, carregue a skill `motion-design` e siga a identidade de movimento da marca: easing de entrada desacelerando, de saída acelerando, nunca linear em deslocamento, coreografia com o elemento principal entrando primeiro. Antes de entregar, passe o `reference/quality-checklist.md` dela em cada animação.
 
 **Entrega para revisão:** prévia `03-animacoes/vN.mp4` (cortes + animações, em resolução reduzida se o render for pesado) e um still de cada animação, com a zona segura desenhada por cima.
 
@@ -127,6 +129,20 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 ## Índice dos formatos (id: nome)
 
 escada: Escada de valores. lista-revelada: Lista revelada. tabela-fixa: Tabela fixa sobre B-roll. extrato: Extrato comparativo. palavra-gif: Frase palavra a palavra com cenas. dois-caminhos: Dois caminhos animados. podcast: Corte estilo podcast. pb-impacto: P&B com frase de impacto. placar: Placar A x B com barras. trailer: Trailer cinematográfico. tipografia: Tipografia cinética. prova: História com prova na tela. pilares: Explicador com pilares. grafico-corrida: Gráfico de corrida animado. noticia: Fala com recortes de notícia. tela-pip: Tutorial de tela com seu rosto. vinheta: Vinheta motion 16:9. yt-talking-cutaways: YouTube falando com recortes. yt-infografico-animado: YouTube infográfico sem rosto. yt-host-pip-dados: YouTube você no canto com dados. yt-colagem-recorte: YouTube colagem de recortes rasgados. yt-consultoria-quadro: Aulinha no quadro branco.
+
+## Motion design (skill `motion-design`, da LottieFiles)
+
+A skill foi escrita para interface de app (botões, modais), em milissegundos. Em Reels, use os princípios dela (emoção, easing, coreografia, três camadas, os 12 princípios da Disney) e estas adaptações:
+
+- **Duração da animação x tempo na tela são coisas diferentes.** A tabela de durações da skill vale para a entrada e a saída do elemento. Quanto tempo ele fica parado na tela é decidido pelo tempo de leitura e pela fala, não por ela.
+- **Identidade de movimento da marca** (padrão; muda só com aprovação do Victor na etapa 2):
+  - Personalidade **Premium**, combinando com o preto e dourado: sóbria, sem quique.
+  - Easing principal `cubic-bezier(0.4, 0, 0.2, 1)`; entradas em `cubic-bezier(0.05, 0.7, 0.1, 1)`; saídas em `cubic-bezier(0.3, 0, 1, 1)`.
+  - Três durações: rápida 250 ms (texto de apoio, ícone), padrão 450 ms (cards, números, títulos), lenta 800 ms (revelação do payoff).
+  - Entrada padrão: sobe 40 px com fade. Overshoot só em selo ou carimbo de resultado, até 10%.
+- **Camada ambiente** (regra "sempre três camadas"): no vídeo falado, o próprio rosto e o zoom da etapa 4 já fazem esse papel. Em vídeo sem rosto, use algo discreto (grão, leve deriva do fundo), nunca algo que dispute a leitura.
+- **Regra do 1/3** (no máximo um terço dos elementos se movendo ao mesmo tempo): vale também para números contando em tabela. Escalone em vez de animar tudo junto.
+- **Creator MCP**: a skill sugere esse conector da LottieFiles para exportar MP4, GIF ou Lottie. Aqui a exportação é feita em Remotion e CapCut; só mencione se o Victor pedir um arquivo Lottie.
 
 ## Regras
 

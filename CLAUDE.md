@@ -11,7 +11,7 @@ Repositório de Reels, carrosséis e roteiros sobre finanças pessoais. Tudo é 
 | `roteiros/<tema>/` | `ROTEIRO.md` (estratégia, premissas, texto) e `narracao/` em blocos. |
 | `carrosseis/<tema>/` | `BRIEF.md`, `STORYBOARD.md`, `IMAGENS.md`, `contas.py`, `src/slide-NN.html` + `base.css`/`base.js`, `resultados/`. |
 | `dist/` | Skills empacotadas em `.zip` para subir no claude.ai. |
-| `.claude/skills/` | Skills do projeto (`reel-extrato`, `efeitos-video-dinamico`, `editar-video-pelo-banco-de-formatos`). |
+| `.claude/skills/` | Skills do projeto (`reel-extrato`, `efeitos-video-dinamico`, `editar-video-pelo-banco-de-formatos`, `motion-design` da LottieFiles). |
 
 ## Pipeline da série Extrato (`posts/<tema>/`)
 
