@@ -55,7 +55,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 
 **Objetivo:** a fala limpa e no ritmo da receita, sem nenhum efeito ainda.
 
-- Transcreva com tempo por palavra. Se existir `teleprompter.txt` do roteiro, compare com a transcrição e aponte frase que faltou ou saiu diferente.
+- Transcreva com tempo por palavra. Se existir `teleprompter.txt` do roteiro, compare os trechos LER com a transcrição e aponte frase que faltou ou saiu diferente. Nos trechos SOLTO, confira só tempo, pontos tocados e a lista "não diga" (regras no `CLAUDE.md`); se passou do tempo, proponha o corte com o melhor pedaço.
 - Remova silêncios, respirações longas, gaguejadas, frases repetidas e takes errados. Mantenha a melhor versão de cada frase.
 - Ajuste o ritmo ao formato (ex.: corte seco a cada frase no `palavra-gif`, respiro maior no `extrato`).
 - Use os cortes profissionais de `referencias/transicoes.md` (jump cut com punch-in, J-cut, L-cut, match cut). Nesta etapa só há cortes; transições visíveis entram no plano.

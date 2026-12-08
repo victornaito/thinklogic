@@ -53,13 +53,48 @@ Regras da série (vêm dos roteiros aprovados):
 
 Todo roteiro gerado aqui (qualquer skill de roteiro, qualquer formato) termina com a seção **"Texto para o teleprompter"**, e o mesmo texto vai num arquivo `teleprompter.txt` na pasta do roteiro, pronto para colar no app.
 
-- Só o que é falado, na ordem, sem rubrica, sem nome de cena, sem markdown no `.txt`.
+- Só o que é falado, na ordem, sem rubrica, sem nome de cena, sem markdown no `.txt` (a única exceção é a linha `[SOLTO …]`, ver abaixo).
 - Um bloco por cena ou beat, separado por linha em branco. No roteiro, cada bloco leva por cima o número da cena e a duração estimada (cerca de 2,5 palavras por segundo).
 - Linhas curtas: até 40 caracteres, quebrando em pausa natural de respiração. Uma ideia por linha.
 - `/` marca pausa curta; `//` pausa longa (antes da virada e do CTA). Palavra de ênfase em MAIÚSCULAS, no máximo uma por frase.
 - Números escritos como se falam: "R$ 28.850" vira "vinte e oito mil e oitocentos e cinquenta reais"; "10% a.a." vira "dez por cento ao ano".
 - O texto do teleprompter tem que bater palavra por palavra com o falado no roteiro; se mudar um, mude o outro.
 - Vídeo sem narração (como o Extrato hoje): a seção traz a locução opcional que acompanha as cenas, no mesmo tempo delas, para uma versão narrada.
+
+## Roteiro em tópicos: o que ler e o que falar do seu jeito
+
+Todo roteiro com fala também traz a seção **"Roteiro em tópicos"**, antes do teleprompter: o vídeo inteiro em bullet points, cena por cena, com cada trecho marcado como **LER** ou **SOLTO**. Assim o Victor grava sem ficar preso ao texto.
+
+**LER** (palavra por palavra, no teleprompter) é onde a frase exata importa:
+- o gancho (primeiros 3 s);
+- números, dados, nomes e fontes;
+- a frase da virada;
+- o CTA com a palavra exata (ex.: "comenta LIBERDADE");
+- aviso de que é comparação e não recomendação.
+
+**SOLTO** (fala do seu jeito, com opinião) é onde a naturalidade vale mais que a precisão:
+- opinião sobre o dado ("o que eu acho disso");
+- história ou experiência própria;
+- exemplo, analogia, reação ao número;
+- "por que isso importa pra você".
+
+Formato de cada bullet:
+
+```
+- Cena 3 · 20 a 30 s
+  - LER: "Em dez anos, a carteira diversificada / rendeu o DOBRO da inflação."
+  - SOLTO · até 10 s: sua opinião sobre começar no vermelho.
+    · pontos para tocar: o medo do primeiro mês / o que te fez não vender
+    · não diga: nome de ativo, promessa de retorno
+    · volte por: "E é aqui que a régua muda." (LER)
+```
+
+Regras:
+- Proporção sugerida em talking head: cerca de 60% LER e 40% SOLTO. Em vídeo de dados puro, mais LER.
+- Cada trecho SOLTO tem tempo máximo (até 15 s), 2 ou 3 pontos para tocar, o que não dizer e uma **frase-ponte** em LER para voltar ao roteiro.
+- O roteiro sugere, o Victor decide: ele pode transformar qualquer LER em SOLTO e vice-versa antes de gravar.
+- No `teleprompter.txt`, os trechos LER entram completos e cada trecho SOLTO vira uma linha só, entre colchetes, para ele saber que é hora de olhar para a câmera: `[SOLTO · 10 s · sua opinião sobre começar no vermelho]`.
+- Na edição (etapa de cortes), os trechos LER são conferidos contra o teleprompter; nos SOLTO, confira só o tempo, se tocou nos pontos e se não entrou nada da lista "não diga". Se passar do tempo, proponha o corte com o melhor pedaço.
 
 ## Como trabalhar aqui
 
