@@ -31,6 +31,15 @@ Formato: vídeo vertical 1080x1920, 55 a 70 s, estilo extrato. Ritmo lento (pelo
 | … | | <virada: "Mas…"> | | |
 | último | | <regra prática + CTA de comentário> | | |
 
+## Imagens
+Regras: `editar-video-pelo-banco-de-formatos/referencias/plano-de-imagens.md`. Objeto recortado sobre o papel, sem cenário.
+
+Orçamento: <N novas × V variações × C créditos = total> (saldo: <S>)
+
+| # | Cena | Precisa de | Fonte (existente / do Victor / gerar) | Arquivo ou prompt | Ferramenta | Status |
+|---|---|---|---|---|---|---|
+| I1 | 1 | | | | | |
+
 ## Legenda
 <rascunho da legenda, com premissas e fontes. Sem travessão.>
 

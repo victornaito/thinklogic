@@ -46,8 +46,9 @@ Nunca junte duas etapas numa resposta. Comece cada entrega com a linha de progre
 - Encontre a virada: a condição que inverte o resultado (km por dia, anos com o carro, ter ou não dinheiro à vista). Sem virada não é Extrato, é só uma tabela.
 - Faça a conta num script (Python) e confira duas vezes. O número da tela tem que bater com o da legenda.
 - Preencha o `roteiro.md` (modelo em `modelos/roteiro.md`, já copiado pelo `novo.sh`).
+- Plano de imagens na seção "Imagens" do roteiro, pelas regras de `editar-video-pelo-banco-de-formatos/referencias/plano-de-imagens.md`: reaproveite primeiro (`posts/*/img/`, `carrosseis/*/assets/`, gerações anteriores do Higgsfield; o mesmo carro entre episódios mantém a série coerente), gere só o que faltar. No Extrato as imagens aparecem sobre o papel do cupom: objeto recortado, fundo branco ou transparente, sem cenário.
 
-**Entrega:** o `roteiro.md`, com a conta e as fontes. **Pergunte:** "Os dados e a conclusão estão certos? A virada convence?"
+**Entrega:** o `roteiro.md`, com a conta, as fontes e o plano de imagens (com custo). **Pergunte:** "Os dados e a conclusão estão certos? A virada convence?"
 
 ### 2 · Cenas
 - Reescreva as cenas do `post.html` a partir do roteiro aprovado. Reaproveite os componentes que já existem (`.row`, `.case`, `.duo`, `.chart`, `.stamp`, `.tag`, `.moral`) antes de criar CSS novo.

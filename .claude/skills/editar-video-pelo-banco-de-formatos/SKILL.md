@@ -75,18 +75,21 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 - Divida o vídeo em beats pela receita (gancho, desenvolvimento, re-gancho, payoff, CTA).
 - Para cada beat, defina: tempo de entrada e saída, frase falada, elemento visual (camada da receita, texto na tela, dado, B-roll, overlay), item do kit CapCut ou componente Remotion, e o motivo em uma linha.
 - Todo número na tela tem fonte. Liste a fonte no plano.
+- **Plano de imagens** (`referencias/plano-de-imagens.md`): para cada beat que precisa de imagem, procure primeiro nas referências existentes (repositório, gerações anteriores do Higgsfield, prints e fotos do Victor). Só o que faltar vira imagem nova: Higgsfield (o Claude gera), ChatGPT ou InnerAI (o Claude escreve o prompt, o Victor gera). Inclua o orçamento em créditos. Nada é gerado antes do ok desta etapa.
 - Regras de retenção: nada de 4 s sem mudança visual, re-gancho entre 40 e 60% da duração, payoff e CTA visíveis nos últimos 15%.
 - Kit CapCut: para cada beat, escolha em `referencias/kit-capcut.md`, pelo nome exato, a fonte, o modelo de texto, a transição e o efeito sonoro, e um filtro para o vídeo todo. Prefira itens **Padrão**; **Moderação** no máximo uma vez; nunca **Evitar**. Item Pro sempre com o substituto gratuito ao lado.
 - Transições: marque no plano as 2 a 4 trocas de bloco que ganham transição visível, com estilo, duração em quadros e som, pelo mapa "por momento do vídeo" de `referencias/transicoes.md`. O resto é corte seco.
 - Direção de movimento (skill `motion-design`, ver "Motion design" abaixo): para cada beat, anote a emoção-alvo (o que a pessoa deve sentir) e o movimento principal (posição, escala, rotação ou opacidade). Na primeira vez, aplique a identidade de movimento da marca; se o formato pedir outra personalidade, proponha no plano.
 
-**Entrega para revisão:** `02-plano/plano.md` com a tabela de beats, `02-plano/capcut.md` (lista por tempo do que aplicar no CapCut, no formato do fim de `kit-capcut.md`), e uma contact sheet do vídeo cortado com os pontos de entrada marcados.
+**Entrega para revisão:** `02-plano/plano.md` com a tabela de beats, `02-plano/capcut.md` (lista por tempo do que aplicar no CapCut, no formato do fim de `kit-capcut.md`), `02-plano/imagens.md` (o que reaproveita, o que gera, prompts e custo), e uma contact sheet do vídeo cortado com os pontos de entrada marcados.
 
-**O que pedir ao Victor:** "Os dados e textos estão certos? Tem beat sobrando ou faltando? Algum elemento não combina com o que você está falando?"
+**O que pedir ao Victor:** "Os dados e textos estão certos? Tem beat sobrando ou faltando? Algum elemento não combina com o que você está falando? Aprova as imagens a reaproveitar, os prompts e o custo das novas?"
 
 ## Etapa 3 · Animações
 
 **Objetivo:** produzir os elementos aprovados no plano, exatamente como descritos.
+
+- Imagens primeiro: gere no Higgsfield as aprovadas (âncora antes das que dependem dela), peça ao Victor as de ChatGPT/InnerAI e os prints dele, recorte e faça upscale quando o plano pedir. Atualize `02-plano/imagens.md` com o caminho e o id de cada imagem.
 
 - Overlays com alpha em Remotion (ProRes 4444 ou PNG sequence), na marca: fundo #0a0a0a, dourado #c9a961, creme #f2ede0, vermelho #ff0030; fontes Bricolage Grotesque, JetBrains Mono, Work Sans.
 - Kit CapCut primeiro: itens do kit do formato, a lista `capcut_gratis_base` e o padrão de qualidade de `referencias/kit-capcut.md`. Itens Pro só quando o formato depende deles, avisando antes.
