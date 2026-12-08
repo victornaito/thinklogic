@@ -89,6 +89,17 @@ Corrija todo ERRO. AVISO pode ficar se o motivo estiver escrito no plano.
 Mostre o plano ao usuário como tabela (tempo · frase · efeito · por quê) antes de implementar,
 a menos que ele tenha pedido para seguir direto.
 
+### 4b. Rastrear rosto, mãos e corpo (quando o plano tiver elemento que segue a pessoa)
+
+```bash
+pip install mediapipe opencv-python-headless numpy   # Linux: apt-get install -y libegl1 libgles2
+python3 scripts/rastrear.py public/video.mp4 public/rastreio.json --partes rosto,maos --conferir analise/rastreio-conferir.mp4
+```
+
+- Rastreie só as partes e os trechos (`--janelas 0-3 15-19`) que o plano usa: rosto para zoom, card e tela dividida; mãos para texto ou círculo preso ao gesto; corpo só com o tronco inteiro no quadro (em close o corpo fica impreciso).
+- Assista ao `--conferir` (pontos desenhados) nos trechos usados antes de prender qualquer coisa. Se o ponto pular (mão saindo do quadro, rosto de perfil), encurte o trecho ou use posição fixa.
+- Os pontos já saem suavizados (filtro One Euro). Nos componentes, use `Seguir`, `useParte` e `useOrigemNoRosto` (`referencias/remotion.md`).
+
 ### 5. Recortar o fundo (só se o plano tiver efeito ✂)
 
 Os efeitos 01, 02, 04, 08, 10, 12, 13, 14, 15, 16 e 17 precisam de você recortado.

@@ -145,7 +145,12 @@ Só crie os componentes dos efeitos que o plano usa.
 - **Animação:** `spring({frame, fps, config: {damping: 12}})` para entradas com mola,
   `interpolate(frame, [a, b], [x, y], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})` para o resto.
 - **Saída suave:** todo efeito pesado faz fade/escala de saída nos últimos 4–6 quadros, salvo os "secos".
-- **Rosto:** guarde o centro do rosto em `plano.rosto = {x, y}` (px no 1080x1920) e use em zoom e posições.
+- **Rosto e corpo (motion tracking):** rode `scripts/rastrear.py public/video.mp4 public/rastreio.json` e use `src/comum/Rastreio.tsx` (criado pelo `preparar.sh`):
+  - `<Seguir parte="mao.direita.indicador" dy={-90}>…</Seguir>` prende qualquer elemento a uma parte do corpo;
+  - `useParte('rosto.caixa')` devolve a caixa do rosto no quadro atual (card ao lado do rosto, recorte da tela dividida);
+  - `useOrigemNoRosto()` dá o `transformOrigin` para zoom e punch-in que acompanham o rosto.
+  Partes: `rosto.{centro,caixa,testa,olho_esq,olho_dir,nariz,boca,queixo,orelha_esq,orelha_dir}`, `mao.{esquerda,direita}.{pulso,palma,polegar,indicador,medio,anelar,minimo,caixa}` (lado da tela), `corpo.{ombro_esq,ombro_dir,cotovelo_*,pulso_*,quadril_*,joelho_*,tornozelo_*,centro_ombros,caixa}` (lado da pessoa). Dentro de `<Sequence>`, passe `inicioAbs`.
+  Sem rastreio, use o ponto fixo `plano.rosto = {x, y}` do quadro de referência.
 - **Prévia:** `npx remotion studio` abre o editor no navegador; em sessão sem tela, use
   `npx remotion still Principal out/q.png --frame=N` para conferir quadros.
 - **Performance:** recortes em PNG pesam; se o render ficar lento, use `--concurrency=50%`

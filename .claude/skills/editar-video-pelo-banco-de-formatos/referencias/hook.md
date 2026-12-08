@@ -42,7 +42,7 @@ Ritmo: **uma mudança visual a cada 0,7 a 1,2 s nos 3 primeiros segundos**, depo
 | Tempo | Imagem | Texto na tela | Som |
 |---|---|---|---|
 | 0,0 a 1,0 s | quadro 0 **já em movimento**: punch-in no rosto (110 a 120%) ou o objeto entrando; nada de fade do preto | o hook em 3 a 6 palavras, no terço de cima, legível sem som | trilha começa no quadro 0 + pop ou whoosh |
-| 1,0 a 2,0 s | **prova**: card, print com Highlight, número contando, gráfico subindo, ao lado do rosto ou em tela cheia | o número ou a palavra-chave | click, câmera ou typing |
+| 1,0 a 2,0 s | **prova**: tela dividida (rosto em cima, prova embaixo), card, print com Highlight, número contando ou gráfico subindo | o número ou a palavra-chave | click, câmera ou typing |
 | 2,0 a 3,0 s | **segunda mudança**: corte para outro enquadramento, B-roll de 0,5 s, ou split A x B | a pergunta aberta | whoosh ou impacto leve |
 | 3,0 a 7,0 s | micro re-gancho: "e o pior é que…", "mas tem um detalhe" + elemento novo (lista começando, carimbo) | | riser curto ou silêncio de 0,3 s antes do impacto |
 
@@ -73,6 +73,38 @@ Regras do teaser:
 - Guarde a resposta principal para o payoff; o teaser mostra o número sem contexto ou a pergunta.
 - Ordem do teaser: do mais curioso para o mais forte, terminando no maior gancho.
 
+## Tela dividida (padrão forte no Instagram)
+
+Em vídeo curto, a tela dividida é um padrão de primeira linha: o rosto mantém a confiança e a outra metade entrega a prova ao mesmo tempo, sem tirar o Victor da tela.
+
+| Variação | Layout 1080x1920 | Quando |
+|---|---|---|
+| **Rosto em cima, prova embaixo** | metade de cima: rosto (recorte centrado no rosto rastreado); metade de baixo: print, gráfico, tabela ou B-roll | hook e explicação de dado; a mais usada |
+| **Prova em cima, rosto embaixo** | invertida | quando a prova é o gancho (o print abre o vídeo) |
+| **A x B lado a lado** | duas colunas de 540 px, cada uma com um lado da comparação; rosto pequeno em círculo no centro ou ausente | comparação (formatos `placar`, `dois-caminhos`) |
+| **Rosto + reação** | rosto ocupando 60% e um quadro menor com o que ele comenta | notícia, print de rede social (formato `noticia`) |
+
+Regras:
+- Divisão com linha fina (4 px) dourada `#c9a961` ou sem linha, com a prova sobre fundo `#0a0a0a`.
+- O rosto **segue o rastreio**: o recorte da metade dele fica centrado no rosto a cada quadro, para o Victor não sair do enquadramento quando se mexe.
+- Texto do hook na emenda das duas metades ou no terço de cima, nunca nos 20% de baixo.
+- Entra com o hook ou com o dado e dura enquanto a prova precisa ser lida (2 a 8 s); depois volta para o rosto em tela cheia para respirar. Dá para voltar a ela várias vezes no vídeo, sempre com a mesma variação.
+
+## Motion tracking (rosto, mãos, corpo)
+
+O vídeo do Victor é rastreado (`efeitos-video-dinamico/scripts/rastrear.py`) e os elementos podem acompanhar o corpo do começo ao fim:
+
+| Uso | Parte | Exemplo |
+|---|---|---|
+| Zoom e punch-in que seguem o rosto | `rosto.centro` | o zoom do hook não perde o rosto se ele se mexer |
+| Card ou tabela ao lado do rosto | `rosto.caixa` | o card fica sempre a 40 px da orelha, mesmo andando |
+| Texto ou número preso à mão | `mao.direita.indicador` | ele aponta e "R$ 28.850" aparece na ponta do dedo |
+| Círculo ou seta no gesto | `mao.*.palma` | mostra 3 dedos e cada dedo ganha um item da lista |
+| Elemento no ombro ou atrás da pessoa | `corpo.centro_ombros` + recorte | título atrás da cabeça (com o recorte do fundo) |
+| Tela dividida estável | `rosto.caixa` | a metade do rosto acompanha o rosto |
+
+Planeje no roteiro os gestos que vão receber elemento ("aqui você aponta para cima à direita"), para o Victor gravar sabendo. Gesto pensado rende mais que tracking em gesto aleatório.
+
 ## Elementos visuais para o hook (e re-ganchos)
 
 Use 2 ou 3 no hook curto e 4 a 6 no hook longo, sem repetir o mesmo seguido.
@@ -87,7 +119,8 @@ Use 2 ou 3 no hook curto e 4 a 6 no hook longo, sem repetir o mesmo seguido.
 | Print com destaque | print real, zoom no campo, círculo vermelho desenhando | CapCut Highlight / PASRAH; `sem-capcut.md` |
 | Manchete | recorte de notícia entrando torto, com sombra | `efeitos-video-dinamico`: Mural de manchete; formato `noticia` |
 | Mockup de celular | o app dentro de um celular que entra girando | `efeitos-video-dinamico`: Mockup de celular / Dentro do app |
-| Split A x B | tela dividida, os dois lados entrando ao mesmo tempo | formato `placar` / `dois-caminhos` |
+| Tela dividida | rosto em cima e prova embaixo, ou A x B lado a lado (ver seção acima) | Remotion com recorte centrado no rosto rastreado; formatos `placar`, `dois-caminhos`, `tela-pip` |
+| Elemento preso ao corpo | número na ponta do dedo, card que acompanha o rosto | motion tracking (`rastrear.py` + `Seguir`) |
 | B-roll relâmpago | 0,4 a 0,8 s de vídeo de apoio entre duas frases | plano de imagens e vídeos |
 | Punch-in e speed ramp | zoom seco no rosto; aceleração no B-roll | etapa 4 (câmera) |
 | Carimbo ou selo | o veredito batendo na tela | Extrato `stamp`; CapCut Fast Swoosh Pop |

@@ -183,6 +183,84 @@ export const Recorte: React.FC<{inicioAbs: number; passo?: number; style?: React
 };
 TSX
 
+cat > "$PROJ/src/comum/Rastreio.tsx" <<'TSX'
+import React, {useEffect, useState} from 'react';
+import {continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+
+// Motion tracking: lê public/rastreio.json (scripts/rastrear.py) e devolve onde está cada parte
+// do corpo no quadro atual. Caminhos: 'rosto.centro', 'rosto.nariz', 'rosto.caixa',
+// 'mao.direita.indicador', 'mao.esquerda.palma', 'corpo.ombro_esq', 'corpo.centro_ombros'.
+// ('direita'/'esquerda' da mão é o lado da TELA; 'esq'/'dir' do corpo é o lado da pessoa.)
+// Se a parte some por alguns quadros, segura a última posição (até SEGURA quadros).
+export type Ponto = [number, number];
+export type Caixa = {x: number; y: number; w: number; h: number};
+const SEGURA = 15;
+let cache: any = null;
+
+export const useRastreio = () => {
+  const [dados, setDados] = useState<any>(cache);
+  const [h] = useState(() => (cache ? null : delayRender('rastreio.json')));
+  useEffect(() => {
+    if (cache) return;
+    fetch(staticFile('rastreio.json'))
+      .then((r) => r.json())
+      .then((j) => {
+        cache = j;
+        setDados(j);
+        if (h !== null) continueRender(h);
+      })
+      .catch((e) => {
+        console.error('sem rastreio.json', e);
+        if (h !== null) continueRender(h);
+      });
+  }, [h]);
+  return dados;
+};
+
+const pegar = (q: any, caminho: string) => {
+  if (!q) return null;
+  const p = caminho.split('.');
+  if (p[0] === 'mao') return q.maos?.find((m: any) => m.lado_tela === p[1])?.[p[2]] ?? null;
+  return q[p[0]]?.[p[1]] ?? null;
+};
+
+// inicioAbs: dentro de <Sequence> o frame começa em 0; passe o início absoluto do trecho.
+export const useParte = <T = Ponto,>(caminho: string, inicioAbs = 0): T | null => {
+  const frame = useCurrentFrame() + inicioAbs;
+  const d = useRastreio();
+  if (!d) return null;
+  for (let k = 0; k <= SEGURA; k++) {
+    const v = pegar(d.quadros[Math.min(frame - k, d.quadros.length - 1)], caminho);
+    if (v) return v as T;
+  }
+  return null;
+};
+
+// Prende qualquer elemento a uma parte do corpo, com deslocamento em px.
+export const Seguir: React.FC<{
+  parte: string;
+  dx?: number;
+  dy?: number;
+  inicioAbs?: number;
+  style?: React.CSSProperties;
+  children: React.ReactNode;
+}> = ({parte, dx = 0, dy = 0, inicioAbs = 0, style, children}) => {
+  const p = useParte<Ponto>(parte, inicioAbs);
+  if (!p) return null;
+  return (
+    <div style={{position: 'absolute', left: p[0] + dx, top: p[1] + dy, transform: 'translate(-50%, -50%)', ...style}}>
+      {children}
+    </div>
+  );
+};
+
+// transform-origin no rosto que se move: zoom e punch-in sempre centrados nele.
+export const useOrigemNoRosto = (inicioAbs = 0, padrao: Ponto = [540, 700]): string => {
+  const c = useParte<Ponto>('rosto.centro', inicioAbs) ?? padrao;
+  return `${c[0]}px ${c[1]}px`;
+};
+TSX
+
 cat > "$PROJ/src/efeitos/index.ts" <<'TS'
 import React from 'react';
 import type {ItemPlano} from '../plano';
