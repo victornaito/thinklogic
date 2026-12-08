@@ -61,6 +61,13 @@ Todo roteiro gerado aqui (qualquer skill de roteiro, qualquer formato) termina c
 - O texto do teleprompter tem que bater palavra por palavra com o falado no roteiro; se mudar um, mude o outro.
 - Vídeo sem narração (como o Extrato hoje): a seção traz a locução opcional que acompanha as cenas, no mesmo tempo delas, para uma versão narrada.
 
+## Roteiro: sempre com hook planejado
+
+Todo roteiro (curto ou longo) abre com a seção **"Hook"**: 5 opções de tipos diferentes, a recomendada primeiro e o porquê, e o **plano do hook** segundo a segundo (imagem, texto na tela, som, LER/SOLTO). Regras, tipos, ritmo e elementos visuais em `.claude/skills/editar-video-pelo-banco-de-formatos/referencias/hook.md`.
+- Reels, TikTok, Shorts: hook de 0 a 3 s (até 7 s), mudança visual a cada 0,7 a 1,2 s.
+- YouTube: hook de 30 a 60 s com abertura fria, teaser do vídeo (pergunta sem resposta), por que importa e mapa em cards; vinheta só depois do hook.
+- O hook é sempre LER, e o vídeo precisa pagar a promessa dele.
+
 ## Roteiro em tópicos: o que ler e o que falar do seu jeito
 
 Todo roteiro com fala também traz a seção **"Roteiro em tópicos"**, antes do teleprompter: o vídeo inteiro em bullet points, cena por cena, com cada trecho marcado como **LER** ou **SOLTO**. Assim o Victor grava sem ficar preso ao texto.

@@ -6,6 +6,14 @@ Formato: vídeo vertical 1080x1920, 55 a 70 s, estilo extrato. Ritmo lento (pelo
 ## Resultado em uma frase
 <a conclusão, com a condição que vira o jogo. Ex.: "Abaixo de X, A vence; acima, B.">
 
+## Hook
+Opções (a recomendada primeiro, com o porquê). Tipos em `editar-video-pelo-banco-de-formatos/referencias/hook.md`.
+1. [tipo] "<título da cena 1>" · prova: <o que entra até 1,5 s> · pergunta aberta: <...>  ← recomendada
+2. [tipo] "<...>"
+3. [tipo] "<...>"
+4. [tipo] "<...>"
+5. [tipo] "<...>"
+
 ## A crença que o vídeo corrige
 <o que as pessoas acham ou a conta que circula, e onde ela erra>
 

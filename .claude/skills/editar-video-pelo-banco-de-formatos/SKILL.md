@@ -59,7 +59,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 - Remova silêncios, respirações longas, gaguejadas, frases repetidas e takes errados. Mantenha a melhor versão de cada frase.
 - Ajuste o ritmo ao formato (ex.: corte seco a cada frase no `palavra-gif`, respiro maior no `extrato`).
 - Use os cortes profissionais de `referencias/transicoes.md` (jump cut com punch-in, J-cut, L-cut, match cut). Nesta etapa só há cortes; transições visíveis entram no plano.
-- Confirme que o gancho está nos primeiros 1,5 s. Se a melhor frase de gancho está no meio do bruto, proponha trazê-la para o início.
+- Hook (`referencias/hook.md`): o quadro 0 já tem fala ou movimento (corte no primeiro fonema, sem respiração, sem vinheta antes). Confirme que o gancho está nos primeiros 1,5 s. Se a melhor frase de gancho está no meio do bruto, proponha trazê-la para o início.
 
 **Entrega para revisão:**
 - `01-cortes/vN.mp4` (só os cortes, áudio original)
@@ -73,6 +73,7 @@ Na pasta do projeto do vídeo, mantenha `etapas.json`:
 **Objetivo:** decidir *o que* entra na tela e *quando*, antes de produzir qualquer coisa. É a etapa mais barata para mudar de ideia.
 
 - Divida o vídeo em beats pela receita (gancho, desenvolvimento, re-gancho, payoff, CTA).
+- **Hook primeiro:** planeje o hook pelo `referencias/hook.md` antes do resto. É o trecho mais denso do vídeo: no curto, mudança visual a cada 0,7 a 1,2 s até o segundo 3, com prova na tela até 2 s; no YouTube, abertura fria, teaser com recortes do próprio vídeo, mapa em cards ao lado do rosto, vinheta só depois. Use 2 ou 3 elementos visuais da lista no curto e 4 a 6 no longo, cada mudança com som. Passe o checklist do hook.
 - Para cada beat, defina: tempo de entrada e saída, frase falada, elemento visual (camada da receita, texto na tela, dado, B-roll, overlay), item do kit CapCut ou componente Remotion, e o motivo em uma linha.
 - Todo número na tela tem fonte. Liste a fonte no plano.
 - **Plano de imagens e vídeos** (`referencias/plano-de-imagens.md`): para cada beat, decida se pede imagem ou vídeo; quando vídeo for melhor, sugira e traga 3 a 5 opções numeradas para o Victor escolher (ou ele manda a referência). Para cada beat que precisa de imagem, procure primeiro nas referências existentes (repositório, gerações anteriores do Higgsfield, prints e fotos do Victor). Só o que faltar vira imagem nova: Higgsfield (o Claude gera), ChatGPT ou InnerAI (o Claude escreve o prompt, o Victor gera). Inclua o orçamento em créditos. Nada é gerado antes do ok desta etapa.

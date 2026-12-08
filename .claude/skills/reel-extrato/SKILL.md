@@ -43,6 +43,7 @@ Nunca junte duas etapas numa resposta. Comece cada entrega com a linha de progre
 
 ### 1 · Roteiro
 - Pesquise os dados (preço, consumo, seguro, imposto, FIPE, taxas) com fonte e data, na cidade e no mês do episódio. O que não tiver fonte vira estimativa e vai para a legenda como estimativa.
+- Hook: 5 opções de tipos diferentes (`editar-video-pelo-banco-de-formatos/referencias/hook.md`), a recomendada primeiro. No Extrato o hook é a cena 1: o título com o resultado ou o contraste, os dois lados entrando e o carimbo até 1,5 s, com a pergunta aberta ("Fiz a conta. Linha por linha.").
 - Encontre a virada: a condição que inverte o resultado (km por dia, anos com o carro, ter ou não dinheiro à vista). Sem virada não é Extrato, é só uma tabela.
 - Faça a conta num script (Python) e confira duas vezes. O número da tela tem que bater com o da legenda.
 - Preencha o `roteiro.md` (modelo em `modelos/roteiro.md`, já copiado pelo `novo.sh`).
