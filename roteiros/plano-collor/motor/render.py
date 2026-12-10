@@ -487,18 +487,29 @@ def etiqueta(txt):
     d.text(((w - tl) / 2, 18), txt, font=f, fill=(92, 38, 130, 255))
     return np.array(im).astype(np.float32)
 
+@lru_cache(maxsize=1)
+def mercado_base():  # prateleira de mercado desfocada e escura, atrás das etiquetas
+    img = cv2.GaussianBlur(carregar("07-mercado.png"), (0, 0), 2.6)
+    return grade(img, sat=0.8, contraste=1.05)
+
 def cena7(t):
-    fr = papel(W, H, (232, 224, 206), 9).copy()
+    foto = existe("07-mercado.png")
+    if foto:
+        fr = cobrir(mercado_base(), 1.06 + 0.05 * prog(t, 23.4, 26.8)) * 0.42 * VINHETA
+        tinta, cinza = CREME, (205, 198, 186)
+    else:
+        fr = papel(W, H, (232, 224, 206), 9).copy()
+        tinta, cinza = TINTA, (80, 74, 66)
     for i, (txt, t0, ang) in enumerate(PRECOS):
         p = prog(t, t0, t0 + 0.13)
         if p <= 0: continue
         e = ease_out(p)
         fr = colar_rot(fr, etiqueta(txt), W / 2 - 20 + i * 14, 430 + i * 74, ang, 1.35 - 0.35 * e, opac=e, sombra=0.45)
-    fr = palavra_entra(fr, texto_rgba("inflação em março de 1990", SERIF, 62, TINTA, peso=500, sombra=False), W / 2, 850, t, tw(55) - 0.05)
-    num = texto_rgba("82,39%", COND, 250, TINTA, sombra=False)
+    fr = palavra_entra(fr, texto_rgba("inflação em março de 1990", SERIF, 62, tinta, peso=500, sombra=foto), W / 2, 850, t, tw(55) - 0.05)
+    num = texto_rgba("82,39%", COND, 250, tinta, sombra=foto)
     fr = palavra_entra(fr, num, W / 2, 1120, t, tw(60) - 0.08, dur=0.3)
     fr = circulo_mao(fr, W / 2, 1128, 440, 185, t, tw(60) + 0.12, dur=0.5, esp=11, semente=4)
-    fr = palavra_entra(fr, texto_rgba("IPCA de março/1990 · Fonte: IBGE", SANS, 40, (80, 74, 66), peso=500, sombra=False), W / 2, 1400, t, tw(62))
+    fr = palavra_entra(fr, texto_rgba("IPCA de março/1990 · Fonte: IBGE", SANS, 40, cinza, peso=500, sombra=foto), W / 2, 1400, t, tw(62))
     return grade(fr, contraste=1.04)
 
 # ---------------------------------------------------------------- cena 8: mural de 4 fotos P&B chegando dos cantos (ref. 23,7 s)
@@ -533,6 +544,10 @@ def cena8(t):
         if e <= 0: continue
         cx = ox + (ax - ox) * e; cy = oy + (ay - oy) * e
         fr = colar_rot(fr, foto_pb(nome, fw, fh), cx, cy, ang + (1 - e) * 14, 1.0 + 0.04 * prog(t, 27.4, 29.3), sombra=0.7)
+    fx = ease_out(prog(t, tw(69) - 0.12, tw(69) + 0.18))  # faixa escura atrás do texto, abre do centro
+    if fx > 0:
+        x0, x1 = int(W / 2 - 520 * fx), int(W / 2 + 520 * fx)
+        fr[885:1040, x0:x1] *= 0.22
     fr = palavra_entra(fr, texto_rgba("a vida inteira", SERIF, 110, peso=550), W / 2, 960, t, tw(69) - 0.05)
     return fr
 
@@ -558,8 +573,17 @@ def cena9(t):
 # ---------------------------------------------------------------- cena 10: texto empilhado no vermelho escuro (ref. 27,5 s)
 L10 = [("A promessa", 80), ("era acabar", 82), ("com a inflação.", 84)]
 
+@lru_cache(maxsize=1)
+def pulpito_base():  # púlpito com microfones em duotom vermelho escuro
+    img = carregar("10-pulpito.png")
+    g = (img.mean(axis=2, keepdims=True) / 255.0) ** 1.1
+    return np.array([34, 3, 9], np.float32) * (1 - g) + np.array([196, 70, 66], np.float32) * g
+
 def cena10(t):
-    fr = papel(W, H, (88, 12, 20), 17).copy()
+    if existe("10-pulpito.png"):
+        fr = cobrir(pulpito_base(), 1.04 + 0.05 * prog(t, 32.34, 34.7), cy=0.55) * 0.82
+    else:
+        fr = papel(W, H, (88, 12, 20), 17).copy()
     fr = fr * VINHETA
     tb = tw(80)
     # entradas com batida: leve zoom e clarão

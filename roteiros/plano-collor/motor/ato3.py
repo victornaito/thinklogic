@@ -157,8 +157,16 @@ def a3_justica(t):
         cx = W / 2 + rng.uniform(-40, 40)
         fr = colar_rot(fr, pasta(k), cx, 960 + (y - 960) * esc, rng.uniform(-2.5, 2.5), esc, sombra=0.5)
     fr = palavra_entra(fr, texto_rgba("foi pra Justiça.", SERIF, 92, CREME, peso=500), W / 2, 300, t, a3(27) - 0.05)
-    fr = palavra_entra(fr, texto_rgba("E esperou.", SERIF, 120, CREME, peso=600), W / 2, 450, t, a3(30) - 0.05)
-    return fr
+    if not existe("a3-calendario.png"):
+        return palavra_entra(fr, texto_rgba("E esperou.", SERIF, 120, CREME, peso=600), W / 2, 450, t, a3(30) - 0.05)
+    x = ease_io(prog(t, a3(30) - 0.18, a3(30) + 0.08))  # dissolve para o calendário velho na parede
+    return fr if x <= 0 else fr * (1 - x) + a3_calendario(t) * x
+
+def a3_calendario(t):
+    p = prog(t, a3(30) - 0.18, a3(32) + 0.15)
+    fr = cobrir(carregar("a3-calendario.png"), 1.05 + 0.07 * ease_out(p), cy=0.45)
+    fr = grade(fr, sat=0.85, contraste=1.06) * VINHETA
+    return palavra_entra(fr, texto_rgba("E esperou.", SERIF, 120, CREME, peso=600), W / 2, 1470, t, a3(30) - 0.05)
 
 # ---------------------------------------------------------------- A5: linha do tempo 1990, 2018, 2025 (35 anos) e o carimbo
 LX = 200
@@ -249,7 +257,7 @@ def cena_ato3(t):
     if t < k2: return a3_parcelas(t)
     if t < k2 + 0.25: return empurrar(a3_parcelas(t), a3_correcao(t), prog(t, k2, k2 + 0.25), "y")
     if t < k3: return a3_correcao(t)
-    if t < k4: return a3_justica(t)
+    if t < k4: return a3_calendario(t) if t > a3(30) + 0.08 and existe("a3-calendario.png") else a3_justica(t)
     if t < k4 + 0.25: return empurrar(a3_justica(t), a3_linha(t), prog(t, k4, k4 + 0.25), "x")
     if t < k5: return a3_linha(t)
     x = prog(t, k5, k5 + 0.6)
