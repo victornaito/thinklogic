@@ -153,8 +153,9 @@ conferido na web antes da voz". Rodar o atualizar_skill.py para regerar o fluxo.
 
 ## E. Índice dos formatos (SKILL.md)
 
-Sem formato novo. No card de `vox-documentario-transicoes`, registrar o vídeo gerado (gerados.json) quando
-a versão final do Plano Collor for entregue, como já é feito no Modo B passo 8.
+Sem formato novo. A versão final do Plano Collor foi aprovada (v3, 10/12/2026): registrar no card de
+`vox-documentario-transicoes` seguindo `roteiros/plano-collor/entrega/ENTREGA.md` (link do final, linha
+pronta do gerados.json, gerados.py e republicar no Editor PRO).
 
 ## F. O que fica de fora por enquanto
 
