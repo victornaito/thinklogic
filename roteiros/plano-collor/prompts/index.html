@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompts Plano Collor</title>
+<meta name="claude:search" content="Lista de prompts de imagem prontos para copiar, um por cena de um vídeo documentário vertical sobre o Plano Collor. Cada cartão tem o número da cena, o que a imagem precisa mostrar e um botão de copiar o prompt em inglês, para colar num gerador de imagens no celular.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ficha de produção, direta, para usar no celular
+   IDEA: a claquete: um cartão por tomada, com o número grande
+   PICTURE: os cartões numerados com a cor da cena
+   COLOUR and TYPE: papel e tinta, vermelho de tarja; Caslon + Inter
+   LAYOUT: uma coluna, botão de copiar grande em cada cartão */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0f1012);--ink:light-dark(#16171a,#ecebe6);--mut:light-dark(#5d5f66,#9a9ca3);--line:light-dark(#d9d4c8,#2a2b30);--card:light-dark(#fff,#17181b);--acc:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:760px;margin:auto}
+h1{font:700 clamp(28px,6vw,40px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 18px}
+.how{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.how ol{margin:6px 0 0;padding-left:20px}.how li{margin:4px 0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px}
+.n{width:56px;height:56px;border-radius:10px;display:grid;place-items:center;font:700 22px "Libre Caslon Text",serif;color:#fff}
+.c h2{margin:0;font:400 italic 19px/1.3 "Libre Caslon Text",serif}
+.c .meta{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.c p.pr{margin:0 0 10px;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-wrap:anywhere}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.ok{background:#2f6b3a}
+</style></head><body>
+<div class="band">
+<h1>Imagens que faltam: Plano Collor</h1>
+<p class="sub">9 imagens, todas em 9:16. Gere no site do Higgsfield com um modelo gratuito da sua conta.</p>
+<div class="how"><b>Como fazer pelo celular</b><ol>
+<li>Abra higgsfield.ai e escolha um modelo marcado como grátis ou ilimitado na sua conta (Seedream 4.5, Kling Image 4.0 ou Nano Banana).</li>
+<li>Proporção 9:16 e a maior resolução grátis (2K se tiver).</li>
+<li>Toque em Copiar, cole o prompt e gere. Uma imagem por cartão.</li>
+<li>Quando terminar, me avise no chat: eu puxo as imagens direto da sua conta do Higgsfield.</li></ol></div>
+<div id="l"></div>
+</div>
+<script>
+{
+const P=[
+["05","Púlpito vazio na TV","Cena 4 · aparece dentro da TV de tubo","#5a3d27","Cinematic film still, Brazil 1990 television news broadcast look, an empty wooden press podium with a cluster of old microphones, a Brazilian flag hanging behind, official government press room, soft studio lights, slightly washed out video colors, scan lines feel, no people, no text, no logos"],
+["07","Prateleira de supermercado","Cena 7 · fundo da etiqueta de preço remarcada","#b59a5c","Cinematic film still, Brazil 1990, close-up of a supermarket shelf with rows of generic unbranded rice and bean packages and cans, plain packaging without any writing, warm fluorescent light, shallow depth of field, subtle film grain, no people, no text, no logos, no price tags"],
+["08a","Fila na porta do banco","Cena 8 · foto P&B 1 de 4","#777","Black and white archival press photograph, Brazil 1990, a long queue of worried people seen from behind waiting outside a closed bank branch with lowered metal shutters, overcast day, documentary photojournalism, heavy film grain, no faces visible, no text, no logos"],
+["08b","Caderneta de poupança","Cena 8 · foto P&B 2 de 4","#777","Black and white archival photograph, an old worn savings passbook booklet closed on a wooden kitchen table next to reading glasses and a cup of coffee, Brazil 1990, soft window light, heavy film grain, no readable text, no logos"],
+["08c","Mãos contando dinheiro","Cena 8 · foto P&B 3 de 4","#777","Black and white archival photograph, close-up of elderly hands counting a small stack of old banknotes on a table, Brazil 1990, banknote details blurred and unreadable, soft light, heavy film grain, no faces, no readable text, no logos"],
+["08d","Porta do banco fechada","Cena 8 · foto P&B 4 de 4","#777","Black and white archival press photograph, the glass entrance door of a bank branch closed with a metal security gate and a chain, empty sidewalk, Brazil 1990, documentary style, heavy film grain, no people, no readable text, no logos"],
+["09a","Mão segurando a chave","Cena 9 · pôr do sol, primeiro estado","#c96f4a","Cinematic film still, close-up of an open palm holding a single old brass house key, warm golden sunset backlight, blurred suburban houses in the background, Brazil 1990, shallow depth of field, subtle film grain, no face, no text"],
+["09b","Mão aberta e vazia","Cena 9 · mesmo enquadramento, sem a chave","#c96f4a","Cinematic film still, close-up of an empty open palm, warm golden sunset backlight, blurred suburban houses in the background, Brazil 1990, shallow depth of field, subtle film grain, no face, no text, nothing in the hand"],
+["11","Calendário de parede","Cena 11 · as datas entram em código depois","#3f5a43","Cinematic film still, an old paper tear-off wall calendar hanging on a nail on a faded green painted wall, Brazil 1990, the calendar pages are completely blank with no numbers and no writing, soft side light, subtle film grain, no text, no logos"]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const l=document.getElementById('l');
+l.innerHTML=P.map((p,i)=>`<div class="c"><div class="n" style="background:${p[3]}">${p[0]}</div><div><h2>${esc(p[1])}</h2><div class="meta">${esc(p[2])}</div><p class="pr">${esc(p[4])}</p><button data-i="${i}">Copiar prompt</button></div></div>`).join('');
+l.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=P[+b.dataset.i][4];
+navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiado';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar prompt';b.classList.remove('ok')},1800)}).catch(()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado: copie'})});
+}
+</script>
+</body></html>
