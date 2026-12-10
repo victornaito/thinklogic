@@ -176,7 +176,7 @@ def cena1(t):
     return fr
 
 # Cena 2: cofre; entra por íris rabiscada a partir do homem (ref. 1,4 s)
-def cena2(t):
+def cena2(t, texto=True):
     cofre = carregar("02-cofre.png")
     p = (t - 2.6) / 4.0
     ang = -38 * ease_io(prog(t, 2.9, 5.55))  # a roda gira até travar
@@ -195,7 +195,7 @@ def cena2(t):
         fr = np.roll(fr, int(sh), axis=0)
         fr = fr * (1 - 0.25 * ease_out(prog(t, tb, tb + 0.3)))
     fr = grade(fr, sat=0.7, quente=-0.06, contraste=1.08)
-    linhas = [("não era", [13, 14], 1330), ("mais dele.", [15, 16], 1470)]
+    linhas = [("não era", [13, 14], 1330), ("mais dele.", [15, 16], 1470)] if texto else []
     for txt, idx, y in linhas:
         fr = palavra_entra(fr, texto_rgba(txt, SERIF, 128, peso=500), W / 2, y, t, tw(idx[0]) - 0.05)
     return fr
@@ -708,9 +708,8 @@ def cena12(t, anterior=None):
     fora = fora * (1 - 0.7 * ease_out(prog(t, 38.4, 38.6)))
     return fora * (1 - m) + sala * m
 
-# ---------------------------------------------------------------- linha do tempo
-def quadro(n):
-    t = n / FPS
+# ---------------------------------------------------------------- linha do tempo (v1, em tempo antigo)
+def quadro_v1(t):
     if t < 2.6:
         fr = cena1(t)
     elif t < 3.15:
@@ -759,15 +758,16 @@ def quadro(n):
             fr = (cena10(t) if t < 34.75 else fr) * abs(1 - 2 * ease_io(tt))
     else:
         fr = cena12(t, cena11(t))
-    fr = acabamento(fr, n)
-    return np.clip(fr, 0, 255).astype(np.uint8).tobytes()
+    return fr
+
+exec(open(Path(__file__).with_name("ato3.py"), encoding="utf-8").read())  # loop do gancho, ato 3 e linha do tempo nova (quadro)
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--de", type=float, default=0.0)
-    ap.add_argument("--ate", type=float, default=42.6)
+    ap.add_argument("--ate", type=float, default=FIM)
     ap.add_argument("--saida", default=str(RAIZ / "render/previa.mp4"))
-    ap.add_argument("--audio", default=str(RAIZ / "narracao/narracao-14lufs.wav"))
+    ap.add_argument("--audio", default=str(RAIZ / "render/audio-final.wav"))
     ap.add_argument("--quadro", type=float, nargs="*", help="salva quadros PNG nestes segundos")
     a = ap.parse_args()
     (RAIZ / "render").mkdir(exist_ok=True)

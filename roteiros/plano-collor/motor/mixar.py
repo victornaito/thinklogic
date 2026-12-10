@@ -9,9 +9,20 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
 SR = 48000
-DUR = 42.6
 PAL = json.load(open(RAIZ / "narracao/palavras.json"))
 def tw(i): return PAL[i]["de"]
+E = json.load(open(RAIZ / "narracao/emendas.json"))
+P1, P2, DL, DC, PRE = E["P1"], E["P2"], E["DL"], E["DC"], E["pre_ato3"]
+DUR = round(42.6 + DL + DC, 2)
+C0 = P2 + DL
+LOOP = json.load(open(RAIZ / "narracao/insert-loop-palavras.json"))
+A3 = json.load(open(RAIZ / "narracao/ato3-editado-palavras.json"))
+def lw(i): return P1 + LOOP[i]["de"]
+def a3(i): return C0 + PRE + A3[i]["de"]
+def a3f(i): return C0 + PRE + A3[i]["ate"]
+def novo(t):
+    """Tempo da v1 -> tempo da v2."""
+    return t if t < P1 else (t + DL if t < P2 else t + DL + DC)
 
 def ler(f, ss=0.0, t=None):
     cmd = ["ffmpeg", "-v", "quiet", "-ss", str(ss), "-i", str(f)]
@@ -28,7 +39,7 @@ ATAQUE = {"sopro": 0.25, "whoosh": 0.40, "cofre": 0.07, "papel": 0.16, "caneta":
 
 def eventos():
     ev = []
-    add = lambda t, k, g: ev.append((t, k, g))
+    add = lambda t, k, g: ev.append((novo(t), k, g))
     add(0.15, "sopro", -16)                     # gancho: só sopro
     add(2.62, "sopro", -15)                     # íris
     add(tw(16), "cofre", -9)                    # porta do cofre trava em "dele"
@@ -70,6 +81,26 @@ def eventos():
     add(tw(94) - 0.02, "whoosh", -20)           # tarja PLANO COLLOR II
     add(38.42, "sopro", -15)                    # buraco de fechadura
     add(tw(106), "caneta", -16)                 # sublinhado final
+    # v2: frase-loop e ato 3 (tempos já no relógio novo)
+    nv = lambda t, k, g: ev.append((t, k, g))
+    nv(lw(9), "caneta", -17)                     # sublinha "voltasse"
+    nv(C0 + 0.02, "whoosh", -15)                 # calendário empurra para o cofre
+    nv(a3(4) - 0.15, "sopro", -13)               # "Voltou.": luz sai do cofre
+    nv(a3(5) - 0.12, "tv", -22)
+    alvo = "16 · 09 · 1991"; ta, tb = a3(5), a3f(10) - 0.2
+    for j, c in enumerate(alvo):
+        if c.strip() and c != "·":
+            nv(ta + (tb - ta) * (j + 0.5) / len(alvo), "tecla", -16)
+    for k in range(0, 12, 3):
+        nv(a3(11) + (a3f(13) - a3(11)) * k / 12, "tecla", -19)   # parcelas acendendo
+    nv(a3(14) - 0.12, "whoosh", -16)             # empurra para o papel
+    nv(a3(19) - 0.05, "caneta", -13)             # risca o sinal de diferente
+    for k in range(0, 14, 2):
+        nv(a3(23) + (a3f(29) - a3(23)) * k / 14 + 0.14, "papel", -19)  # pastas caindo
+    nv(a3(32) - 0.12, "whoosh", -16)             # linha do tempo
+    nv(a3(48) + 0.1, "caneta", -14)              # marca-texto "35 anos"
+    nv(a3(57), "cofre", -16)                     # carimbo CONSTITUCIONAL
+    nv(a3(58) - 0.2, "sopro", -16)               # o homem some do balcão
     return ev
 
 def main():
@@ -79,7 +110,7 @@ def main():
     ap.add_argument("--saida", default=str(RAIZ / "render/audio-final.wav"))
     a = ap.parse_args()
     n = int(DUR * SR)
-    voz = ler(RAIZ / "narracao/narracao-14lufs.wav")[:n]
+    voz = ler(RAIZ / "narracao/narracao-v2-14lufs.wav")[:n]
     voz = np.pad(voz, (0, n - len(voz)))
     fx = np.zeros(n, np.float32)
     k = 0
@@ -100,8 +131,10 @@ def main():
         tt = np.arange(n) / SR
         env = np.ones(n, np.float32)
         env *= np.clip(tt / 0.8, 0, 1)                                  # entra
-        env *= 1 - 0.92 * np.clip((tt - 31.60) / 0.12, 0, 1) * np.clip((32.34 - tt) / 0.04, 0, 1)  # silêncio antes da virada
-        env *= np.where(tt > 32.34, 1.15, 1.0)                           # volta um pouco mais cheia depois da virada
+        s0, s1 = novo(31.60), novo(32.34)
+        env *= 1 - 0.92 * np.clip((tt - s0) / 0.12, 0, 1) * np.clip((s1 - tt) / 0.04, 0, 1)  # silêncio antes da virada
+        env *= np.where(tt > s1, 1.15, 1.0)                              # volta um pouco mais cheia depois da virada
+        env *= 1 - 0.5 * np.clip((tt - (C0 - 0.6)) / 0.2, 0, 1) * np.clip((C0 + 0.3 - tt) / 0.3, 0, 1)  # respiro antes do ato 3
         env *= np.clip((DUR - tt) / 1.6, 0, 1)                           # sai
         mix = mix + tr * env
     tmp = RAIZ / "render/_mix.wav"

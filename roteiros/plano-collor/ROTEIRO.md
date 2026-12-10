@@ -43,3 +43,17 @@ E na sua família, quem perdeu dinheiro no Plano Collor?
 - Lei 8.024/1990 (conversão da MP 168, de 15/03/1990): bloqueio dos saldos acima de NCz$ 50.000 por 18 meses.
 - IBGE, IPCA de março de 1990: 82,39%.
 - Plano Collor II: MP 294, de 31/01/1991.
+
+## v2 (76 s): frase-loop no gancho e ato 3
+
+Depois de "...não era mais dele.": **E o pior só ia aparecer quando esse dinheiro voltasse.**
+
+Depois de "...veio o Plano Collor II.":
+> E o dinheiro preso? Voltou. A partir de setembro de 1991. Em 12 parcelas. Corrigido por um índice que não acompanhou a inflação. Quem se sentiu lesado foi pra Justiça. E esperou. Em 2018, bancos e poupadores fecharam um acordo. O Collor I ficou de fora. Em 2025, 35 anos depois, o Supremo decidiu: o plano foi constitucional. Tem gente que não viveu pra ver esse fim.
+
+Fontes novas:
+- Lei 8.024/1990, art. 6º: conversão a partir de 16/09/1991 em 12 parcelas mensais, correção pelo BTN Fiscal.
+- STF, homologação do acordo dos planos econômicos em 01/03/2018 (Bresser, Verão e Collor II; Collor I fora).
+- STF, ADPF 165, julgada em maio de 2025: planos Bresser, Verão, Collor I e Collor II constitucionais.
+
+Trilha: ES_There Is Still Time (John Utah), a partir de 0:12, 22 dB abaixo da voz.
